@@ -76,11 +76,11 @@ public class ShoppingCartModel {
     }
 
     public double getFreeShippingThreshold() {
-        return configService != null ? configService.getFreeShippingThreshold() : 75.0;
+        return configService != null ? configService.getFreeShippingThreshold() : 1999.0;
     }
 
     public double getFlatShippingRate() {
-        return configService != null ? configService.getFlatShippingRate() : 7.99;
+        return configService != null ? configService.getFlatShippingRate() : 99.0;
     }
 
     public double getTaxRate() {
@@ -88,6 +88,6 @@ public class ShoppingCartModel {
     }
 
     public String getCurrencySymbol() {
-        return configService != null ? configService.getCurrencySymbol() : "$";
+        return configService != null ? configService.getCurrencySymbol() : "\u20B9";
     }
 }

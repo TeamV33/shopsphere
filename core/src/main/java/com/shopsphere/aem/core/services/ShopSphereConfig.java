@@ -31,13 +31,13 @@ public @interface ShopSphereConfig {
     double taxRate() default 0.08;
 
     @AttributeDefinition(name = "Free Shipping Threshold", description = "Minimum order subtotal for free shipping.")
-    double freeShippingThreshold() default 75.0;
+    double freeShippingThreshold() default 1999.0;
 
     @AttributeDefinition(name = "Flat Shipping Rate", description = "Shipping fee when order is below free shipping threshold.")
-    double flatShippingRate() default 7.99;
+    double flatShippingRate() default 99.0;
 
     @AttributeDefinition(name = "Currency Symbol", description = "Display currency symbol.")
-    String currencySymbol() default "$";
+    String currencySymbol() default "\u20B9";
 
     @AttributeDefinition(name = "Session Signing Secret", description = "HMAC secret used to sign customer session cookies.")
     String sessionSecret() default "ShopSphere-Enterprise-AEM-2026-SecretKey";

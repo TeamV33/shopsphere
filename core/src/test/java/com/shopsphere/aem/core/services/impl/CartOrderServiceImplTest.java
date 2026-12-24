@@ -40,7 +40,7 @@ class CartOrderServiceImplTest {
         ProductDTO wallet = new ProductDTO();
         wallet.setSku("SS-AC-402");
         wallet.setTitle("Titan Carbon Wallet");
-        wallet.setPrice(50.00);
+        wallet.setPrice(1000.0);
         wallet.setStock(5);
         wallet.setVariants(Collections.singletonList("Matte Carbon"));
 
@@ -55,19 +55,19 @@ class CartOrderServiceImplTest {
     void testCalculateCartWithPromoAndShipping() {
         CartSummaryDTO belowThreshold = cartOrderService.calculateCart(
                 Collections.singletonList(new CartItemRequest("SS-AC-402", 1, "Matte Carbon")), "SAVE10");
-        assertEquals(50.0, belowThreshold.getSubtotal());
-        assertEquals(5.0, belowThreshold.getDiscountAmount());
-        assertEquals(7.99, belowThreshold.getShipping());
-        assertEquals(3.6, belowThreshold.getTax());
-        assertEquals(56.59, belowThreshold.getTotal());
+        assertEquals(1000.0, belowThreshold.getSubtotal());
+        assertEquals(100.0, belowThreshold.getDiscountAmount());
+        assertEquals(99.0, belowThreshold.getShipping());
+        assertEquals(72.0, belowThreshold.getTax());
+        assertEquals(1071.0, belowThreshold.getTotal());
 
         CartSummaryDTO freeShip = cartOrderService.calculateCart(
-                Arrays.asList(new CartItemRequest("SS-AC-402", 2, "Matte Carbon")), "WELCOME15");
-        assertEquals(100.0, freeShip.getSubtotal());
-        assertEquals(15.0, freeShip.getDiscountAmount());
+                Arrays.asList(new CartItemRequest("SS-AC-402", 3, "Matte Carbon")), "WELCOME15");
+        assertEquals(3000.0, freeShip.getSubtotal());
+        assertEquals(450.0, freeShip.getDiscountAmount());
         assertEquals(0.0, freeShip.getShipping());
-        assertEquals(6.8, freeShip.getTax());
-        assertEquals(91.8, freeShip.getTotal());
+        assertEquals(204.0, freeShip.getTax());
+        assertEquals(2754.0, freeShip.getTotal());
     }
 
     @Test

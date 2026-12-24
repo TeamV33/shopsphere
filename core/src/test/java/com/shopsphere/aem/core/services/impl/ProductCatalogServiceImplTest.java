@@ -33,9 +33,9 @@ class ProductCatalogServiceImplTest {
         createCategory("electronics", "Electronics", 1);
         createCategory("fashion", "Fashion", 2);
 
-        createProduct("aerosound", "SS-EL-101", "AeroSound Pro ANC", "electronics", "AeroAudio", 249.99, 299.99, 4.9, 10, true);
-        createProduct("pulsewatch", "SS-EL-102", "PulseWatch Ultra 2", "electronics", "PulseTech", 329.00, 329.00, 4.8, 5, true);
-        createProduct("overcoat", "SS-FA-201", "Nordic Merino Overcoat", "fashion", "Nordic Atelier", 189.00, 240.00, 4.7, 0, false);
+        createProduct("aerosound", "SS-EL-101", "AeroSound Pro ANC", "electronics", "AeroAudio", 18999.0, 24999.0, 4.9, 10, true);
+        createProduct("pulsewatch", "SS-EL-102", "PulseWatch Ultra 2", "electronics", "PulseTech", 24999.0, 24999.0, 4.8, 5, true);
+        createProduct("overcoat", "SS-FA-201", "Nordic Merino Overcoat", "fashion", "Nordic Atelier", 12999.0, 16999.0, 4.7, 0, false);
 
         catalogService = context.registerInjectActivateService(new ProductCatalogServiceImpl());
     }
@@ -68,8 +68,8 @@ class ProductCatalogServiceImplTest {
     void testGetProductBySkuAndRelated() {
         Optional<ProductDTO> found = catalogService.getProductBySku("ss-el-101");
         assertTrue(found.isPresent());
-        assertEquals(17, found.get().getDiscountPercent());
-        assertEquals("$249.99", found.get().getFormattedPrice());
+        assertEquals(24, found.get().getDiscountPercent());
+        assertEquals("\u20B918,999", found.get().getFormattedPrice());
 
         List<ProductDTO> related = catalogService.getRelatedProducts("SS-EL-101", 2);
         assertEquals(2, related.size());

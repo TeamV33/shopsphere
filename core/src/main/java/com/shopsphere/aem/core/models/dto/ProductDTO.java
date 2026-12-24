@@ -2,7 +2,6 @@ package com.shopsphere.aem.core.models.dto;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Immutable representation of a ShopSphere catalog product sourced from DAM Content Fragments.
@@ -101,11 +100,11 @@ public class ProductDTO {
     }
 
     public String getFormattedPrice() {
-        return String.format(Locale.US, "$%.2f", price);
+        return CurrencyUtils.formatInr(price);
     }
 
     public String getFormattedOriginalPrice() {
-        return originalPrice > price ? String.format(Locale.US, "$%.2f", originalPrice) : "";
+        return originalPrice > price ? CurrencyUtils.formatInr(originalPrice) : "";
     }
 
     public double getRating() {

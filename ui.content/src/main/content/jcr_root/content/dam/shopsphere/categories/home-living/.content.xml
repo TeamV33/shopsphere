@@ -14,7 +14,7 @@
                 categoryId="home-living"
                 title="Home &amp; Living"
                 description="Precision kitchenware and ambient smart lighting."
-                imagePath="/content/dam/shopsphere/images/cat-home.svg"
+                imagePath="/content/dam/shopsphere/images/cat-home.jpg"
                 displayOrder="{Long}3"
                 featured="{Boolean}true"/>
         </data>

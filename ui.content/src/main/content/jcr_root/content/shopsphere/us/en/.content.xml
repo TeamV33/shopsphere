@@ -31,7 +31,7 @@
                         primaryCtaLink="/content/shopsphere/us/en/products.html"
                         secondaryCtaLabel="Explore Categories"
                         secondaryCtaLink="/content/shopsphere/us/en/categories.html"
-                        imagePath="/content/dam/shopsphere/images/hero-showcase.svg"/>
+                        imagePath="/content/dam/shopsphere/images/hero-showcase.jpg"/>
                     <categories
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="shopsphere/components/category-showcase"

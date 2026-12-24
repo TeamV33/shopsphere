@@ -14,7 +14,7 @@
                 categoryId="sports"
                 title="Sports"
                 description="High-energy running footwear and smart hydration."
-                imagePath="/content/dam/shopsphere/images/cat-sports.svg"
+                imagePath="/content/dam/shopsphere/images/cat-sports.jpg"
                 displayOrder="{Long}5"
                 featured="{Boolean}true"/>
         </data>

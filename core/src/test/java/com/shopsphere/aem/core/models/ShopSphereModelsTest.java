@@ -34,7 +34,7 @@ class ShopSphereModelsTest {
         prod.setSku("SS-EL-101");
         prod.setTitle("AeroSound Pro ANC");
         prod.setCategory("electronics");
-        prod.setPrice(249.99);
+        prod.setPrice(18999.0);
 
         CategoryDTO cat = new CategoryDTO();
         cat.setCategoryId("electronics");
@@ -79,7 +79,7 @@ class ShopSphereModelsTest {
                 "sling:resourceType", ShoppingCartModel.RESOURCE_TYPE);
         ShoppingCartModel cart = cartRes.adaptTo(ShoppingCartModel.class);
         assertNotNull(cart);
-        assertEquals(75.0, cart.getFreeShippingThreshold());
+        assertEquals(1999.0, cart.getFreeShippingThreshold());
     }
 
     @Test

@@ -2,7 +2,6 @@ package com.shopsphere.aem.core.models.dto;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Authoritative shopping cart totals, shipping, tax, and promo evaluation summary.
@@ -45,7 +44,7 @@ public class CartSummaryDTO {
     }
 
     public String getFormattedSubtotal() {
-        return String.format(Locale.US, "$%.2f", subtotal);
+        return CurrencyUtils.formatInr(subtotal);
     }
 
     public String getDiscountCode() {
@@ -65,7 +64,7 @@ public class CartSummaryDTO {
     }
 
     public String getFormattedDiscountAmount() {
-        return String.format(Locale.US, "$%.2f", discountAmount);
+        return CurrencyUtils.formatInr(discountAmount);
     }
 
     public double getShipping() {
@@ -77,7 +76,7 @@ public class CartSummaryDTO {
     }
 
     public String getFormattedShipping() {
-        return shipping == 0.0 ? "FREE" : String.format(Locale.US, "$%.2f", shipping);
+        return shipping == 0.0 ? "FREE" : CurrencyUtils.formatInr(shipping);
     }
 
     public double getTax() {
@@ -89,7 +88,7 @@ public class CartSummaryDTO {
     }
 
     public String getFormattedTax() {
-        return String.format(Locale.US, "$%.2f", tax);
+        return CurrencyUtils.formatInr(tax);
     }
 
     public double getTotal() {
@@ -101,7 +100,7 @@ public class CartSummaryDTO {
     }
 
     public String getFormattedTotal() {
-        return String.format(Locale.US, "$%.2f", total);
+        return CurrencyUtils.formatInr(total);
     }
 
     public double getFreeShippingRemaining() {
@@ -113,7 +112,7 @@ public class CartSummaryDTO {
     }
 
     public String getFormattedFreeShippingRemaining() {
-        return String.format(Locale.US, "$%.2f", freeShippingRemaining);
+        return CurrencyUtils.formatInr(freeShippingRemaining);
     }
 
     public String getPromoMessage() {

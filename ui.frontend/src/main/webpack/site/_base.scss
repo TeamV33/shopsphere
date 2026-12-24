@@ -43,8 +43,9 @@ body {
     }
 
     &__visual img {
-        max-height: 380px;
-        object-fit: contain;
+        width: 100%;
+        max-height: 400px;
+        object-fit: cover;
     }
 }
 
@@ -58,29 +59,25 @@ body {
     }
 
     &__media {
-        height: 210px;
+        height: 230px;
         border-top-left-radius: $border-radius-lg;
         border-top-right-radius: $border-radius-lg;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        overflow: hidden;
     }
 
     &__img-link {
         width: 100%;
         height: 100%;
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        padding: 1rem;
+        display: block !important;
+        padding: 0;
     }
 
     &__img {
-        max-height: 175px;
-        width: auto;
-        max-width: 100%;
-        object-fit: contain;
-        transition: transform 0.25s ease;
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        object-fit: cover;
+        transition: transform 0.3s ease;
     }
 
     &:hover &__img {
@@ -117,28 +114,34 @@ body {
     }
 
     &__thumb {
-        width: 84px;
-        height: 84px;
+        width: 100%;
+        height: 140px;
+        border-radius: 0.75rem !important;
+        padding: 0 !important;
+        overflow: hidden;
 
         img {
-            max-width: 56px;
-            max-height: 56px;
-            object-fit: contain;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            object-fit: cover;
         }
     }
 }
 
 .ss-pdp {
     &__gallery {
-        min-height: 360px;
+        min-height: 380px;
         display: flex;
         align-items: center;
         justify-content: center;
     }
 
     &__main-img {
-        max-height: 340px;
-        object-fit: contain;
+        width: 100%;
+        max-height: 480px;
+        object-fit: cover;
     }
 }
 
@@ -153,10 +156,10 @@ body {
 .ss-cart-item-img {
     width: 72px;
     height: 72px;
-    object-fit: contain;
+    object-fit: cover;
     background: #f8fafc;
     border-radius: 0.5rem;
-    padding: 0.35rem;
+    padding: 0;
 }
 
 .ss-toast-container {

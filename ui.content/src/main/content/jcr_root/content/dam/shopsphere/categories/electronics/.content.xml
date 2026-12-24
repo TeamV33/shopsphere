@@ -14,7 +14,7 @@
                 categoryId="electronics"
                 title="Electronics"
                 description="Flagship audio, smartwatches, and ultra-sharp displays."
-                imagePath="/content/dam/shopsphere/images/cat-electronics.svg"
+                imagePath="/content/dam/shopsphere/images/cat-electronics.jpg"
                 displayOrder="{Long}1"
                 featured="{Boolean}true"/>
         </data>

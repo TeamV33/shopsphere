@@ -14,7 +14,7 @@
                 categoryId="fashion"
                 title="Fashion"
                 description="Tailored wool coats and technical outerwear."
-                imagePath="/content/dam/shopsphere/images/cat-fashion.svg"
+                imagePath="/content/dam/shopsphere/images/cat-fashion.jpg"
                 displayOrder="{Long}2"
                 featured="{Boolean}true"/>
         </data>

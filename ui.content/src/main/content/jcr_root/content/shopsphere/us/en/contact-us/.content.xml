@@ -24,7 +24,7 @@
                         sling:resourceType="shopsphere/components/accordion"
                         expandedItems="[item_1]">
                         <item_1 jcr:primaryType="nt:unstructured" cq:panelTitle="How fast does ShopSphere ship orders?" sling:resourceType="shopsphere/components/container">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p>Orders placed before 4 PM ship the same business day. Orders above $75 qualify for free express shipping.&lt;/p>" textIsRich="true"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p>Orders placed before 4 PM ship the same business day. Orders above ₹1,999 qualify for free express shipping.&lt;/p>" textIsRich="true"/>
                         </item_1>
                         <item_2 jcr:primaryType="nt:unstructured" cq:panelTitle="What happens after I submit a Contact inquiry?" sling:resourceType="shopsphere/components/container">
                             <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p>Your inquiry is stored securely in JCR under /var/shopsphere/inquiries and automatically routed by our ShopSphere Inquiry &amp;amp; Order Review AEM Workflow.&lt;/p>" textIsRich="true"/>

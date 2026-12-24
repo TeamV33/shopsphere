@@ -51,7 +51,7 @@ public class HeroBannerModel {
     private String secondaryCtaLink;
 
     @ValueMapValue
-    @Default(values = "/content/dam/shopsphere/images/hero-showcase.svg")
+    @Default(values = "/content/dam/shopsphere/images/hero-showcase.jpg")
     private String imagePath;
 
     @ValueMapValue
@@ -71,7 +71,7 @@ public class HeroBannerModel {
     private String statTwoLabel;
 
     @ValueMapValue
-    @Default(values = "$75+")
+    @Default(values = "\u20B91,999+")
     private String statThreeValue;
 
     @ValueMapValue

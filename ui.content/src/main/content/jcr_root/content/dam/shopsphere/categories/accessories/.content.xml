@@ -14,7 +14,7 @@
                 categoryId="accessories"
                 title="Accessories"
                 description="Full-grain leather carry and carbon everyday essentials."
-                imagePath="/content/dam/shopsphere/images/cat-accessories.svg"
+                imagePath="/content/dam/shopsphere/images/cat-accessories.jpg"
                 displayOrder="{Long}4"
                 featured="{Boolean}true"/>
         </data>

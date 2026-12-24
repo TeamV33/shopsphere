@@ -263,7 +263,7 @@ public class ProductCatalogServiceImpl implements ProductCatalogService {
         dto.setShortDescription(getStringValue(asset, master, "shortDescription", ""));
         dto.setDescription(getStringValue(asset, master, "description", dto.getShortDescription()));
         dto.setSpecifications(getListValue(asset, master, "specifications"));
-        dto.setImagePath(getStringValue(asset, master, "imagePath", "/content/dam/shopsphere/images/placeholder.svg"));
+        dto.setImagePath(getStringValue(asset, master, "imagePath", "/content/dam/shopsphere/images/hero-showcase.jpg"));
         dto.setFeatured(getBooleanValue(asset, master, "featured", false));
         dto.setBadge(getStringValue(asset, master, "badge", ""));
         dto.setVariants(getListValue(asset, master, "variants"));
@@ -280,7 +280,7 @@ public class ProductCatalogServiceImpl implements ProductCatalogService {
         dto.setCategoryId(categoryId);
         dto.setTitle(title);
         dto.setDescription(getStringValue(asset, master, "description", ""));
-        dto.setImagePath(getStringValue(asset, master, "imagePath", "/content/dam/shopsphere/images/cat-electronics.svg"));
+        dto.setImagePath(getStringValue(asset, master, "imagePath", "/content/dam/shopsphere/images/cat-electronics.jpg"));
         dto.setDisplayOrder(getIntValue(asset, master, "displayOrder", 99));
         dto.setFeatured(getBooleanValue(asset, master, "featured", true));
         dto.setProductCount(counts.getOrDefault(categoryId, 0));

@@ -1,7 +1,5 @@
 package com.shopsphere.aem.core.models.dto;
 
-import java.util.Locale;
-
 /**
  * Authoritative line item returned after validating SKU pricing and stock against JCR.
  */
@@ -42,7 +40,7 @@ public class CartItemDTO {
     }
 
     public String getFormattedPrice() {
-        return String.format(Locale.US, "$%.2f", price);
+        return CurrencyUtils.formatInr(price);
     }
 
     public int getQuantity() {
@@ -70,7 +68,7 @@ public class CartItemDTO {
     }
 
     public String getFormattedLineTotal() {
-        return String.format(Locale.US, "$%.2f", lineTotal);
+        return CurrencyUtils.formatInr(lineTotal);
     }
 
     public String getImagePath() {
