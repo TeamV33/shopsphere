@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:dam="http://www.day.com/dam/1.0"
+    jcr:primaryType="dam:Asset">
+    <jcr:content
+        contentFragment="{Boolean}true"
+        jcr:primaryType="dam:AssetContent"
+        jcr:title="Velocity Carbon Running Shoes">
+        <data
+            cq:model="/conf/shopsphere/settings/dam/cfm/models/product"
+            jcr:primaryType="nt:unstructured">
+            <master
+                jcr:mixinTypes="[cq:Taggable,dam:cfVariationNode]"
+                jcr:primaryType="nt:unstructured"
+                sku="SS-SP-501"
+                title="Velocity Carbon Running Shoes"
+                slug="velocity-carbon-runners"
+                category="sports"
+                brand="VeloStride"
+                price="{Double}159.00"
+                originalPrice="{Double}189.00"
+                rating="{Double}4.8"
+                reviewCount="{Long}137"
+                stock="{Long}39"
+                featured="{Boolean}false"
+                badge="Athlete Pick"
+                imagePath="/content/dam/shopsphere/images/prod-shoes.svg"
+                shortDescription="Full-length carbon plate marathon trainers with nitrogen-infused foam."
+                description="Engineered for maximum energy return with featherweight engineered mesh upper and high-abrasion wet-grip rubber outsole."
+                specifications="[Full-Length Carbon Fiber Plate,Nitrogen-Infused PEBA Foam,215g Featherweight Build,8mm Heel-to-Toe Drop]"
+                variants="[Electric Blue US 9,Electric Blue US 10,Electric Blue US 11]"/>
+        </data>
+        <metadata jcr:mixinTypes="[cq:Taggable]" jcr:primaryType="nt:unstructured"/>
+        <related jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:dam="http://www.day.com/dam/1.0"
+    jcr:primaryType="dam:Asset">
+    <jcr:content
+        contentFragment="{Boolean}true"
+        jcr:primaryType="dam:AssetContent"
+        jcr:title="AuraSmart Ambient Desk Lamp">
+        <data
+            cq:model="/conf/shopsphere/settings/dam/cfm/models/product"
+            jcr:primaryType="nt:unstructured">
+            <master
+                jcr:mixinTypes="[cq:Taggable,dam:cfVariationNode]"
+                jcr:primaryType="nt:unstructured"
+                sku="SS-HL-302"
+                title="AuraSmart Ambient Desk Lamp"
+                slug="aurasmart-desk-lamp"
+                category="home-living"
+                brand="AuraHome"
+                price="{Double}89.00"
+                originalPrice="{Double}109.00"
+                rating="{Double}4.7"
+                reviewCount="{Long}74"
+                stock="{Long}60"
+                featured="{Boolean}false"
+                badge=""
+                imagePath="/content/dam/shopsphere/images/prod-lamp.svg"
+                shortDescription="CRI 97+ glare-free architectural LED lamp with wireless charger base."
+                description="Adaptive circadian dimming adjusts color temperature from 2700K warm evening glow to 5500K daylight focus with built-in Qi charging pad."
+                specifications="[CRI 97+ True-Color LED,2700K-5500K Stepless Dimming,15W Qi Wireless Base,Machined Aluminum Arm]"
+                variants="[Warm Brass,Matte Black]"/>
+        </data>
+        <metadata jcr:mixinTypes="[cq:Taggable]" jcr:primaryType="nt:unstructured"/>
+        <related jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

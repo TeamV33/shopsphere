@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:dam="http://www.day.com/dam/1.0"
+    jcr:primaryType="dam:Asset">
+    <jcr:content
+        contentFragment="{Boolean}true"
+        jcr:primaryType="dam:AssetContent"
+        jcr:title="KeyForge Tactile Mechanical Keyboard">
+        <data
+            cq:model="/conf/shopsphere/settings/dam/cfm/models/product"
+            jcr:primaryType="nt:unstructured">
+            <master
+                jcr:mixinTypes="[cq:Taggable,dam:cfVariationNode]"
+                jcr:primaryType="nt:unstructured"
+                sku="SS-EL-104"
+                title="KeyForge Tactile Mechanical Keyboard"
+                slug="keyforge-mechanical-pro"
+                category="electronics"
+                brand="KeyForge"
+                price="{Double}139.00"
+                originalPrice="{Double}169.00"
+                rating="{Double}4.7"
+                reviewCount="{Long}145"
+                stock="{Long}50"
+                featured="{Boolean}false"
+                badge=""
+                imagePath="/content/dam/shopsphere/images/prod-keyboard.svg"
+                shortDescription="Gasket-mounted aluminum mechanical keyboard with hot-swap switches."
+                description="Precision CNC aluminum frame with tri-mode wireless connectivity, PBT double-shot keycaps, and customizable QMK/VIA keymaps."
+                specifications="[CNC 6063 Aluminum Chassis,Tri-Mode Bluetooth / 2.4GHz / USB-C,Hot-Swappable Tactile Switches,4000mAh Rechargeable Battery]"
+                variants="[Graphite Tactile,Graphite Linear]"/>
+        </data>
+        <metadata jcr:mixinTypes="[cq:Taggable]" jcr:primaryType="nt:unstructured"/>
+        <related jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

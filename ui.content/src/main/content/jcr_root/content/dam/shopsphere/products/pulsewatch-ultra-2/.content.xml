@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:dam="http://www.day.com/dam/1.0"
+    jcr:primaryType="dam:Asset">
+    <jcr:content
+        contentFragment="{Boolean}true"
+        jcr:primaryType="dam:AssetContent"
+        jcr:title="PulseWatch Ultra 2 Smartwatch">
+        <data
+            cq:model="/conf/shopsphere/settings/dam/cfm/models/product"
+            jcr:primaryType="nt:unstructured">
+            <master
+                jcr:mixinTypes="[cq:Taggable,dam:cfVariationNode]"
+                jcr:primaryType="nt:unstructured"
+                sku="SS-EL-102"
+                title="PulseWatch Ultra 2 Smartwatch"
+                slug="pulsewatch-ultra-2"
+                category="electronics"
+                brand="PulseTech"
+                price="{Double}329.00"
+                originalPrice="{Double}379.00"
+                rating="{Double}4.8"
+                reviewCount="{Long}192"
+                stock="{Long}28"
+                featured="{Boolean}true"
+                badge="New 2026"
+                imagePath="/content/dam/shopsphere/images/prod-watch.svg"
+                shortDescription="Sapphire titanium smartwatch with dual-frequency GPS and ECG insights."
+                description="Built for endurance athletes and executives alike with a 2000-nit sapphire AMOLED display, 72-hour battery, and real-time biometric telemetry."
+                specifications="[Grade-5 Titanium Case,2000-Nit Sapphire AMOLED,Dual-Band GPS + ECG,100m Water Resistance]"
+                variants="[Titanium Natural,Carbon Black]"/>
+        </data>
+        <metadata jcr:mixinTypes="[cq:Taggable]" jcr:primaryType="nt:unstructured"/>
+        <related jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

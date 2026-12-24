@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:dam="http://www.day.com/dam/1.0"
+    jcr:primaryType="dam:Asset">
+    <jcr:content
+        contentFragment="{Boolean}true"
+        jcr:primaryType="dam:AssetContent"
+        jcr:title="AeroSound Pro ANC Headphones">
+        <data
+            cq:model="/conf/shopsphere/settings/dam/cfm/models/product"
+            jcr:primaryType="nt:unstructured">
+            <master
+                jcr:mixinTypes="[cq:Taggable,dam:cfVariationNode]"
+                jcr:primaryType="nt:unstructured"
+                sku="SS-EL-101"
+                title="AeroSound Pro ANC Headphones"
+                slug="aerosound-pro-anc"
+                category="electronics"
+                brand="AeroAudio"
+                price="{Double}249.99"
+                originalPrice="{Double}299.99"
+                rating="{Double}4.9"
+                reviewCount="{Long}284"
+                stock="{Long}42"
+                featured="{Boolean}true"
+                badge="Bestseller"
+                imagePath="/content/dam/shopsphere/images/prod-headphones.svg"
+                shortDescription="45dB adaptive noise cancellation with studio-grade 40mm planar drivers."
+                description="Engineered for immersive focus and audiophile precision, AeroSound Pro combines hybrid noise cancellation with 40-hour wireless playback and lossless USB-C audio."
+                specifications="[45dB Hybrid Active Noise Cancellation,40-Hour Battery Life,Bluetooth 5.3 Multipoint,USB-C Lossless Audio]"
+                variants="[Obsidian Black,Titanium Silver,Midnight Blue]"/>
+        </data>
+        <metadata jcr:mixinTypes="[cq:Taggable]" jcr:primaryType="nt:unstructured"/>
+        <related jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

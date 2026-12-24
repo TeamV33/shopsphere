@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:dam="http://www.day.com/dam/1.0"
+    jcr:primaryType="dam:Asset">
+    <jcr:content
+        contentFragment="{Boolean}true"
+        jcr:primaryType="dam:AssetContent"
+        jcr:title="Titan MagSafe Carbon Wallet">
+        <data
+            cq:model="/conf/shopsphere/settings/dam/cfm/models/product"
+            jcr:primaryType="nt:unstructured">
+            <master
+                jcr:mixinTypes="[cq:Taggable,dam:cfVariationNode]"
+                jcr:primaryType="nt:unstructured"
+                sku="SS-AC-402"
+                title="Titan MagSafe Carbon Wallet"
+                slug="titan-carbon-wallet"
+                category="accessories"
+                brand="Nomad Carry"
+                price="{Double}54.00"
+                originalPrice="{Double}68.00"
+                rating="{Double}4.7"
+                reviewCount="{Long}318"
+                stock="{Long}85"
+                featured="{Boolean}false"
+                badge=""
+                imagePath="/content/dam/shopsphere/images/prod-wallet.svg"
+                shortDescription="Slim 3K woven carbon fiber RFID-blocking card wallet."
+                description="Ultra-lightweight aerospace carbon chassis holding up to 10 cards plus folded bills with quick-eject thumb slot."
+                specifications="[3K Twill Carbon Fiber,RFID Shielding Core,Holds 1-10 Cards,Cash Strap Included]"
+                variants="[Matte Carbon]"/>
+        </data>
+        <metadata jcr:mixinTypes="[cq:Taggable]" jcr:primaryType="nt:unstructured"/>
+        <related jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

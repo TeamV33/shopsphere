@@ -1,0 +1,55 @@
+<footer class="ss-footer bg-dark text-white pt-5 pb-4 mt-5"
+        data-sly-use.model="com.shopsphere.aem.core.models.FooterModel">
+    <div class="container">
+        <div class="row g-4 pb-4 border-bottom border-secondary">
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="ss-brand-mark d-inline-flex align-items-center justify-content-center rounded-3 text-white fw-bold">
+                        S
+                    </span>
+                    <span class="fs-5 fw-bold">${model.brandName}</span>
+                </div>
+                <p class="text-white-50 small mb-3">${model.brandDescription}</p>
+                <p class="small text-white-50 mb-1"><strong>Email:</strong> ${model.supportEmail}</p>
+                <p class="small text-white-50 mb-1"><strong>Phone:</strong> ${model.supportPhone}</p>
+                <p class="small text-white-50 mb-0"><strong>HQ:</strong> ${model.address}</p>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
+                <h3 class="h6 text-uppercase fw-bold mb-3">Shop</h3>
+                <ul class="list-unstyled d-grid gap-2 small">
+                    <li><a class="link-light link-opacity-75-hover text-decoration-none" href="${model.homePath @ context='uri'}">Home</a></li>
+                    <li><a class="link-light link-opacity-75-hover text-decoration-none" href="${model.productsPath @ context='uri'}">All Products</a></li>
+                    <li><a class="link-light link-opacity-75-hover text-decoration-none" href="${model.categoriesPath @ context='uri'}">Categories</a></li>
+                    <li><a class="link-light link-opacity-75-hover text-decoration-none" href="${model.searchPath @ context='uri'}">Search Catalog</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+                <h3 class="h6 text-uppercase fw-bold mb-3">Account</h3>
+                <ul class="list-unstyled d-grid gap-2 small">
+                    <li><a class="link-light link-opacity-75-hover text-decoration-none" href="${model.cartPath @ context='uri'}">Shopping Cart</a></li>
+                    <li><a class="link-light link-opacity-75-hover text-decoration-none" href="${model.loginPath @ context='uri'}">Customer Login</a></li>
+                    <li><a class="link-light link-opacity-75-hover text-decoration-none" href="${model.registerPath @ context='uri'}">Create Account</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 col-lg-3">
+                <h3 class="h6 text-uppercase fw-bold mb-3">Enterprise</h3>
+                <ul class="list-unstyled d-grid gap-2 small mb-3">
+                    <li><a class="link-light link-opacity-75-hover text-decoration-none" href="${model.aboutPath @ context='uri'}">About ShopSphere</a></li>
+                    <li><a class="link-light link-opacity-75-hover text-decoration-none" href="${model.contactPath @ context='uri'}">Contact Support</a></li>
+                </ul>
+                <div class="p-3 rounded-3 bg-white bg-opacity-10 small">
+                    <div class="fw-semibold mb-1">Active Promo Codes</div>
+                    <div class="text-white-50"><code>WELCOME15</code> (15% off) &bull; <code>SAVE10</code> &bull; <code>FREESHIP</code></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 small text-white-50 gap-2">
+            <span>&copy; ${model.copyrightText}</span>
+            <span>Powered by AEM Core Components, Content Fragments, QueryBuilder &amp; Sling</span>
+        </div>
+    </div>
+</footer>

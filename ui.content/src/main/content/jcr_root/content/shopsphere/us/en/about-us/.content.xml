@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        cq:template="/conf/shopsphere/settings/wcm/templates/page-content"
+        jcr:primaryType="cq:PageContent"
+        jcr:title="About Us"
+        pageTitle="ShopSphere - About Us"
+        sling:resourceType="shopsphere/components/page">
+        <root jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/container" layout="responsiveGrid">
+            <container jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/container" layout="responsiveGrid">
+                <container jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/container" layout="responsiveGrid">
+                    <breadcrumb jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/breadcrumb" startLevel="{Long}2"/>
+                    <about_hero
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="shopsphere/components/hero-banner"
+                        badgeText="ABOUT SHOPSPHERE"
+                        title="Enterprise Commerce Built on Adobe Experience Manager"
+                        subtitle="ShopSphere unites curated hardware, modern apparel, and cloud-ready AEM content engineering into one seamless digital flagship."
+                        primaryCtaLabel="Browse Catalog"
+                        primaryCtaLink="/content/shopsphere/us/en/products.html"
+                        secondaryCtaLabel="Contact Our Team"
+                        secondaryCtaLink="/content/shopsphere/us/en/contact-us.html"
+                        imagePath="/content/dam/shopsphere/images/about-banner.svg"
+                        statOneValue="100%"
+                        statOneLabel="Core Components &amp; HTL"
+                        statTwoValue="5"
+                        statTwoLabel="Curated Departments"
+                        statThreeValue="24/7"
+                        statThreeLabel="Workflow Support"/>
+                    <story_title
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Why ShopSphere Exists"
+                        sling:resourceType="shopsphere/components/title"
+                        type="h2"/>
+                    <story_text
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="shopsphere/components/text"
+                        text="&lt;p>Founded in San Jose, ShopSphere bridges industrial-grade product craftsmanship with enterprise digital architecture. Every product in our catalog is authored as a structured AEM Content Fragment, indexed via QueryBuilder, and delivered across responsive HTL and Bootstrap 5 storefronts.&lt;/p>"
+                        textIsRich="true"/>
+                    <pillars_tabs
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="shopsphere/components/tabs"
+                        activeItem="tab_1">
+                        <tab_1 jcr:primaryType="nt:unstructured" cq:panelTitle="Customer Promise" sling:resourceType="shopsphere/components/container">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p>Transparent pricing, 30-day returns, 2-year warranty coverage, and free express shipping on orders over $75.&lt;/p>" textIsRich="true"/>
+                        </tab_1>
+                        <tab_2 jcr:primaryType="nt:unstructured" cq:panelTitle="AEM Engineering" sling:resourceType="shopsphere/components/container">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p>Built with Sling Models, OSGi Services, Sling Servlets, QueryBuilder, Jackrabbit UserManager, RepoInit service users, Content Fragments, and Granite Workflows.&lt;/p>" textIsRich="true"/>
+                        </tab_2>
+                        <tab_3 jcr:primaryType="nt:unstructured" cq:panelTitle="Sustainability" sling:resourceType="shopsphere/components/container">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p>100% recyclable packaging, ethically sourced merino textiles, and repairable modular electronics.&lt;/p>" textIsRich="true"/>
+                        </tab_3>
+                    </pillars_tabs>
+                    <cta_button
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Start Shopping Now"
+                        linkURL="/content/shopsphere/us/en/products.html"
+                        sling:resourceType="shopsphere/components/button"/>
+                </container>
+            </container>
+        </root>
+    </jcr:content>
+</jcr:root>

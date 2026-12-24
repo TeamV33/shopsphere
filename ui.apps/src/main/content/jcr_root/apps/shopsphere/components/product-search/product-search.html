@@ -1,0 +1,57 @@
+<section class="ss-search py-5"
+         data-sly-use.model="com.shopsphere.aem.core.models.ProductSearchModel"
+         data-sly-use.cardTpl="../commons/product-card.html"
+         data-ss-search="true"
+         data-api-url="/bin/shopsphere/products"
+         data-pdp-base="${model.pdpBasePath @ context='attribute'}">
+    <div class="container">
+        <div class="card border-0 shadow-sm rounded-4 p-4 p-lg-5 mb-4 bg-white">
+            <h1 class="h2 fw-bold mb-1">${model.title}</h1>
+            <p class="text-muted mb-4">${model.subtitle}</p>
+            <form class="row g-3 js-ss-search-form" method="get">
+                <div class="col-md-6">
+                    <input type="search" name="q" class="form-control form-control-lg js-ss-search-input"
+                           value="${model.query @ context='attribute'}"
+                           placeholder="${model.placeholder @ context='attribute'}"
+                           aria-label="Search query"/>
+                </div>
+                <div class="col-md-3">
+                    <select name="category" class="form-select form-select-lg js-ss-search-category" aria-label="Filter category">
+                        <option value="all" selected="${model.category == 'all'}">All Categories</option>
+                        <sly data-sly-list.cat="${model.categories}">
+                            <option value="${cat.categoryId @ context='attribute'}"
+                                    selected="${model.category == cat.categoryId}">
+                                ${cat.title}
+                            </option>
+                        </sly>
+                    </select>
+                </div>
+                <div class="col-md-3 d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg fw-semibold">Search Catalog</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-bold mb-0 js-ss-search-summary">
+                <span data-sly-test="${model.query}">Results for "${model.query}" (${model.resultCount})</span>
+                <span data-sly-test="${!model.query}">Showing ${model.resultCount} catalog items</span>
+            </h2>
+            <a href="${model.plpPath @ context='uri'}" class="small text-decoration-none fw-semibold">
+                Browse All Products &rarr;
+            </a>
+        </div>
+
+        <div class="row g-4 js-ss-search-grid" data-sly-list.prod="${model.results}">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <sly data-sly-call="${cardTpl.card @ product=prod, pdpBasePath=model.pdpBasePath}"/>
+            </div>
+        </div>
+
+        <div class="alert alert-light border text-center py-5 mt-3 ${model.resultCount > 0 ? 'd-none' : ''} js-ss-search-empty">
+            <h3 class="h5 fw-bold">No matching products found</h3>
+            <p class="text-muted mb-3">Try searching for headphones, smartwatch, jacket, coffee, or backpack.</p>
+            <a href="${model.plpPath @ context='uri'}" class="btn btn-outline-primary btn-sm">Explore Full Catalog</a>
+        </div>
+    </div>
+</section>

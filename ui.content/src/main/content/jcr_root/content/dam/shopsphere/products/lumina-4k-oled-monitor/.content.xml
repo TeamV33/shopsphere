@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:dam="http://www.day.com/dam/1.0"
+    jcr:primaryType="dam:Asset">
+    <jcr:content
+        contentFragment="{Boolean}true"
+        jcr:primaryType="dam:AssetContent"
+        jcr:title="Lumina 4K OLED Portable Display">
+        <data
+            cq:model="/conf/shopsphere/settings/dam/cfm/models/product"
+            jcr:primaryType="nt:unstructured">
+            <master
+                jcr:mixinTypes="[cq:Taggable,dam:cfVariationNode]"
+                jcr:primaryType="nt:unstructured"
+                sku="SS-EL-103"
+                title="Lumina 4K OLED Portable Display"
+                slug="lumina-4k-oled-monitor"
+                category="electronics"
+                brand="Lumina"
+                price="{Double}449.00"
+                originalPrice="{Double}499.00"
+                rating="{Double}4.9"
+                reviewCount="{Long}96"
+                stock="{Long}15"
+                featured="{Boolean}false"
+                badge="Pro Pick"
+                imagePath="/content/dam/shopsphere/images/prod-monitor.svg"
+                shortDescription="15.6-inch 4K UHD OLED USB-C monitor with 100% DCI-P3 color."
+                description="Turn any workspace into a dual-screen studio with single-cable USB-C power delivery, 1ms OLED response, and ultra-slim anodized aluminum housing."
+                specifications="[3840x2160 4K OLED Panel,100% DCI-P3 Factory Calibrated,Dual USB-C + Mini HDMI,Anodized Aluminum Body]"
+                variants="[Space Gray 15.6-inch]"/>
+        </data>
+        <metadata jcr:mixinTypes="[cq:Taggable]" jcr:primaryType="nt:unstructured"/>
+        <related jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

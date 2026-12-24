@@ -1,0 +1,5 @@
+{
+    "user.mapping": [
+        "shopsphere.core:shopsphere-service=[shopsphere-service]"
+    ]
+}

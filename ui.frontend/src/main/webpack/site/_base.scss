@@ -1,0 +1,178 @@
+//== ShopSphere Global Storefront Styles
+
+html,
+body {
+    margin: 0;
+    font-size: $font-size;
+    font-family: $font-family;
+    line-height: $font-height;
+    color: $color-foreground;
+    background-color: $color-background;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ss-brand-mark {
+    width: 38px;
+    height: 38px;
+    font-size: 1.15rem;
+    background: linear-gradient(135deg, $primary 0%, #4f46e5 100%);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+}
+
+.ss-brand-tagline {
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.ss-header-search {
+    min-width: 240px;
+
+    @media (min-width: 1200px) {
+        min-width: 300px;
+    }
+}
+
+.ss-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #1d4ed8 100%);
+
+    &__badge {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        letter-spacing: 0.06em;
+    }
+
+    &__visual img {
+        max-height: 380px;
+        object-fit: contain;
+    }
+}
+
+.ss-product-card {
+    border-radius: $border-radius-lg;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1) !important;
+    }
+
+    &__media {
+        height: 210px;
+        border-top-left-radius: $border-radius-lg;
+        border-top-right-radius: $border-radius-lg;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__img-link {
+        width: 100%;
+        height: 100%;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    &__img {
+        max-height: 175px;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+        transition: transform 0.25s ease;
+    }
+
+    &:hover &__img {
+        transform: scale(1.04);
+    }
+
+    &__badge {
+        background-color: $dark;
+        color: #fff;
+    }
+
+    &__title {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    &__desc {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
+
+.ss-category-card {
+    border-radius: $border-radius-lg;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09) !important;
+    }
+
+    &__thumb {
+        width: 84px;
+        height: 84px;
+
+        img {
+            max-width: 56px;
+            max-height: 56px;
+            object-fit: contain;
+        }
+    }
+}
+
+.ss-pdp {
+    &__gallery {
+        min-height: 360px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__main-img {
+        max-height: 340px;
+        object-fit: contain;
+    }
+}
+
+.ss-qty-stepper {
+    width: 130px;
+}
+
+.ss-cart-summary {
+    top: 96px;
+}
+
+.ss-cart-item-img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    background: #f8fafc;
+    border-radius: 0.5rem;
+    padding: 0.35rem;
+}
+
+.ss-toast-container {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1080;
+}
+
+// Preserve responsive AEM Layout Container behavior alongside Bootstrap container
+.cmp-container {
+    max-width: 1320px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.experiencefragment .cmp-container {
+    max-width: 100%;
+}

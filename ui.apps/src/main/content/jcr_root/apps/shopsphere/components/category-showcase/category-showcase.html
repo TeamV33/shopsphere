@@ -1,0 +1,57 @@
+<section class="ss-categories py-5"
+         data-sly-use.model="com.shopsphere.aem.core.models.CategoryShowcaseModel"
+         data-sly-use.cardTpl="../commons/product-card.html">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">${model.title}</h2>
+                <p class="text-muted mb-0">${model.subtitle}</p>
+            </div>
+            <a data-sly-test="${!model.landingMode}"
+               href="${model.categoriesPath @ context='uri'}"
+               class="btn btn-outline-primary fw-semibold">
+                All Categories &rarr;
+            </a>
+        </div>
+
+        <div class="row g-3 g-lg-4 mb-4" data-sly-list.cat="${model.categories}">
+            <div class="col-6 col-md-4 col-lg">
+                <a href="${model.categoriesPath @ context='uri'}?category=${cat.categoryId @ context='uri'}"
+                   class="card h-100 border-0 shadow-sm text-decoration-none ss-category-card ${model.selectedCategory == cat.categoryId ? 'ss-category-card--active border border-2 border-primary' : ''}">
+                    <div class="card-body text-center p-3 p-lg-4 d-flex flex-column align-items-center">
+                        <div class="ss-category-card__thumb mb-3 rounded-circle bg-light p-3 d-flex align-items-center justify-content-center">
+                            <img src="${cat.imagePath @ context='uri'}" alt="${cat.title @ context='attribute'}" class="img-fluid"/>
+                        </div>
+                        <h3 class="h6 fw-bold text-dark mb-1">${cat.title}</h3>
+                        <p class="small text-muted mb-2 flex-grow-1">${cat.description}</p>
+                        <span class="badge bg-primary-subtle text-primary">${cat.productCount} Items</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div data-sly-test="${model.landingMode}" class="pt-4 border-top">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h3 class="h4 fw-bold mb-1">
+                        ${model.activeCategory ? model.activeCategory.title : 'All Storefront Collections'}
+                    </h3>
+                    <p class="text-muted small mb-0" data-sly-test="${model.activeCategory}">
+                        ${model.activeCategory.description}
+                    </p>
+                </div>
+                <a data-sly-test="${model.selectedCategory != 'all'}"
+                   href="${model.categoriesPath @ context='uri'}"
+                   class="btn btn-outline-secondary btn-sm">
+                    Show All Categories
+                </a>
+            </div>
+
+            <div class="row g-4" data-sly-list.prod="${model.categoryProducts}">
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <sly data-sly-call="${cardTpl.card @ product=prod, pdpBasePath=model.pdpBasePath}"/>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

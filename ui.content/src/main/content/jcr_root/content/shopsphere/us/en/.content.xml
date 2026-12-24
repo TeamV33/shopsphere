@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        cq:contextHubPath="/etc/cloudsettings/default/contexthub"
+        cq:contextHubSegmentsPath="/etc/segmentation/contexthub"
+        cq:template="/conf/shopsphere/settings/wcm/templates/page-content"
+        jcr:primaryType="cq:PageContent"
+        jcr:title="Home"
+        pageTitle="ShopSphere - Enterprise E-Commerce Storefront"
+        sling:resourceType="shopsphere/components/page">
+        <root
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="shopsphere/components/container"
+            layout="responsiveGrid">
+            <container
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="shopsphere/components/container"
+                layout="responsiveGrid">
+                <container
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="shopsphere/components/container"
+                    layout="responsiveGrid">
+                    <hero
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="shopsphere/components/hero-banner"
+                        badgeText="WINTER 2026 ENTERPRISE COLLECTION"
+                        title="Elevate Everyday Living With Precision Commerce"
+                        subtitle="Discover flagship audio, smart wearables, tailored outerwear, and smart home essentials powered by Adobe Experience Manager."
+                        primaryCtaLabel="Shop All Products"
+                        primaryCtaLink="/content/shopsphere/us/en/products.html"
+                        secondaryCtaLabel="Explore Categories"
+                        secondaryCtaLink="/content/shopsphere/us/en/categories.html"
+                        imagePath="/content/dam/shopsphere/images/hero-showcase.svg"/>
+                    <categories
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="shopsphere/components/category-showcase"
+                        mode="grid"
+                        title="Shop by Category"
+                        subtitle="Explore 5 curated product departments backed by AEM Content Fragments."/>
+                    <featured_products
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="shopsphere/components/product-catalog"
+                        mode="featured"
+                        title="Featured Flagship Gear"
+                        subtitle="Handpicked customer favorites ready for immediate express shipping."
+                        maxItems="{Long}4"
+                        showFilters="{Boolean}false"/>
+                    <teaser_quality
+                        jcr:description="&lt;p>Every ShopSphere product includes a 2-year replacement warranty, verified specs, and express 48-hour fulfillment.&lt;/p>"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Built for Reliability &amp; Speed"
+                        sling:resourceType="shopsphere/components/teaser"
+                        actionsEnabled="{Boolean}true"
+                        descriptionFromPage="false"
+                        linkURL="/content/shopsphere/us/en/about-us.html"
+                        textIsRich="true"
+                        titleFromPage="false">
+                        <actions jcr:primaryType="nt:unstructured">
+                            <item0 jcr:primaryType="nt:unstructured" link="/content/shopsphere/us/en/about-us.html" text="Our Story"/>
+                        </actions>
+                        <cq:responsive jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" offset="0" width="6"/>
+                        </cq:responsive>
+                    </teaser_quality>
+                    <teaser_support
+                        jcr:description="&lt;p>Need sizing help, bulk quotes, or order tracking? Submit an inquiry directly into our AEM Support Workflow.&lt;/p>"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="24/7 Concierge &amp; Enterprise Support"
+                        sling:resourceType="shopsphere/components/teaser"
+                        actionsEnabled="{Boolean}true"
+                        descriptionFromPage="false"
+                        linkURL="/content/shopsphere/us/en/contact-us.html"
+                        textIsRich="true"
+                        titleFromPage="false">
+                        <actions jcr:primaryType="nt:unstructured">
+                            <item0 jcr:primaryType="nt:unstructured" link="/content/shopsphere/us/en/contact-us.html" text="Contact Support"/>
+                        </actions>
+                        <cq:responsive jcr:primaryType="nt:unstructured">
+                            <default jcr:primaryType="nt:unstructured" offset="0" width="6"/>
+                        </cq:responsive>
+                    </teaser_support>
+                </container>
+            </container>
+        </root>
+    </jcr:content>
+    <products/>
+    <product-details/>
+    <categories/>
+    <search/>
+    <cart/>
+    <contact-us/>
+    <register/>
+    <login/>
+    <about-us/>
+</jcr:root>

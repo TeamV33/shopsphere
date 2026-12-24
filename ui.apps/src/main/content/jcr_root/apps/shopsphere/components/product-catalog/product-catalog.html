@@ -1,0 +1,71 @@
+<section class="ss-catalog py-5"
+         data-sly-use.model="com.shopsphere.aem.core.models.ProductCatalogModel"
+         data-sly-use.cardTpl="../commons/product-card.html"
+         data-ss-catalog="true"
+         data-api-url="/bin/shopsphere/products"
+         data-pdp-base="${model.pdpBasePath @ context='attribute'}"
+         data-mode="${model.mode @ context='attribute'}">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">${model.title}</h2>
+                <p class="text-muted mb-0">${model.subtitle}</p>
+            </div>
+            <a data-sly-test="${model.featuredMode}"
+               href="${model.plpPath @ context='uri'}"
+               class="btn btn-outline-primary fw-semibold">
+                View All Products &rarr;
+            </a>
+        </div>
+
+        <div data-sly-test="${model.showFilters}" class="card border-0 shadow-sm mb-4 p-3 p-md-4 bg-white">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label for="ssCatalogQuery" class="form-label small fw-semibold text-muted">Filter by Keyword</label>
+                    <input type="search" id="ssCatalogQuery" class="form-control js-ss-filter-query"
+                           placeholder="Name, brand, or SKU..."/>
+                </div>
+                <div class="col-md-3">
+                    <label for="ssCatalogCategory" class="form-label small fw-semibold text-muted">Category</label>
+                    <select id="ssCatalogCategory" class="form-select js-ss-filter-category">
+                        <option value="all" selected="${model.selectedCategory == 'all'}">All Categories</option>
+                        <sly data-sly-list.cat="${model.categories}">
+                            <option value="${cat.categoryId @ context='attribute'}"
+                                    selected="${model.selectedCategory == cat.categoryId}">
+                                ${cat.title} (${cat.productCount})
+                            </option>
+                        </sly>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="ssCatalogSort" class="form-label small fw-semibold text-muted">Sort By</label>
+                    <select id="ssCatalogSort" class="form-select js-ss-filter-sort">
+                        <option value="featured" selected="${model.selectedSort == 'featured'}">Featured</option>
+                        <option value="price-asc" selected="${model.selectedSort == 'price-asc'}">Price: Low to High</option>
+                        <option value="price-desc" selected="${model.selectedSort == 'price-desc'}">Price: High to Low</option>
+                        <option value="rating" selected="${model.selectedSort == 'rating'}">Top Rated</option>
+                        <option value="title" selected="${model.selectedSort == 'title'}">Name (A-Z)</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="button" class="btn btn-outline-secondary js-ss-filter-reset">Reset</button>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top small text-muted">
+                <span class="js-ss-catalog-count">Showing ${model.products.size} products</span>
+                <span>Live QueryBuilder API</span>
+            </div>
+        </div>
+
+        <div class="row g-4 js-ss-product-grid" data-sly-list.prod="${model.products}">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <sly data-sly-call="${cardTpl.card @ product=prod, pdpBasePath=model.pdpBasePath}"/>
+            </div>
+        </div>
+
+        <div data-sly-test="${model.products.size == 0}" class="alert alert-light border text-center py-5 js-ss-empty-catalog">
+            <p class="mb-2 fw-semibold">No products found matching your selection.</p>
+            <a href="${model.plpPath @ context='uri'}" class="btn btn-primary btn-sm">Browse Full Catalog</a>
+        </div>
+    </div>
+</section>

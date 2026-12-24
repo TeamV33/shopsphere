@@ -1,0 +1,70 @@
+<!--/*
+  Shared ShopSphere Product Card HTL Template
+  Reused across Home Featured Grid, PLP, Category Showcase, Related Products, and Search Results.
+*/-->
+<template data-sly-template.card="${@ product, pdpBasePath}">
+    <article class="card h-100 ss-product-card border-0 shadow-sm"
+             data-sku="${product.sku @ context='attribute'}"
+             data-category="${product.category @ context='attribute'}">
+        <div class="ss-product-card__media position-relative overflow-hidden bg-light">
+            <a href="${pdpBasePath @ context='uri'}?sku=${product.sku @ context='uri'}"
+               class="d-block text-decoration-none ss-product-card__img-link"
+               aria-label="View ${product.title @ context='attribute'}">
+                <img src="${product.imagePath @ context='uri'}"
+                     alt="${product.title @ context='attribute'}"
+                     class="card-img-top ss-product-card__img"
+                     loading="lazy"/>
+            </a>
+            <span data-sly-test="${product.badge}"
+                  class="badge ss-product-card__badge position-absolute top-0 start-0 m-3">
+                ${product.badge}
+            </span>
+            <span data-sly-test="${product.discountPercent > 0}"
+                  class="badge bg-danger position-absolute top-0 end-0 m-3">
+                -${product.discountPercent}%
+            </span>
+        </div>
+        <div class="card-body d-flex flex-column p-3 p-lg-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="ss-product-card__brand text-uppercase fw-semibold small text-primary">
+                    ${product.brand}
+                </span>
+                <span class="small text-warning fw-semibold" aria-label="Rated ${product.rating} out of 5">
+                    &#9733; ${product.rating} <span class="text-muted fw-normal">(${product.reviewCount})</span>
+                </span>
+            </div>
+            <h3 class="h6 card-title fw-bold mb-2 ss-product-card__title">
+                <a href="${pdpBasePath @ context='uri'}?sku=${product.sku @ context='uri'}"
+                   class="text-decoration-none text-dark stretched-link-title">
+                    ${product.title}
+                </a>
+            </h3>
+            <p class="card-text text-muted small mb-3 flex-grow-1 ss-product-card__desc">
+                ${product.shortDescription}
+            </p>
+            <div class="d-flex align-items-baseline gap-2 mb-3">
+                <span class="fs-5 fw-bold text-dark">${product.formattedPrice}</span>
+                <span data-sly-test="${product.formattedOriginalPrice}"
+                      class="small text-muted text-decoration-line-through">
+                    ${product.formattedOriginalPrice}
+                </span>
+            </div>
+            <div class="d-flex gap-2 mt-auto position-relative z-2">
+                <button type="button"
+                        class="btn btn-primary btn-sm flex-grow-1 fw-semibold js-ss-add-to-cart"
+                        data-sku="${product.sku @ context='attribute'}"
+                        data-title="${product.title @ context='attribute'}"
+                        data-price="${product.price @ context='attribute'}"
+                        data-image="${product.imagePath @ context='attribute'}"
+                        data-variant="${product.defaultVariant @ context='attribute'}"
+                        disabled="${!product.inStock}">
+                    ${product.inStock ? 'Add to Cart' : 'Out of Stock'}
+                </button>
+                <a href="${pdpBasePath @ context='uri'}?sku=${product.sku @ context='uri'}"
+                   class="btn btn-outline-secondary btn-sm fw-semibold">
+                    Details
+                </a>
+            </div>
+        </div>
+    </article>
+</template>

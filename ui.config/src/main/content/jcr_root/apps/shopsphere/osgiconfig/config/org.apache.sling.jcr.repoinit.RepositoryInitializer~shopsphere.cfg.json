@@ -1,0 +1,15 @@
+{
+    "scripts": [
+        "create service user shopsphere-service with path system/shopsphere",
+        "create path (sling:OrderedFolder) /content/dam/shopsphere",
+        "create path (nt:unstructured) /content/dam/shopsphere/jcr:content",
+        "set properties on /content/dam/shopsphere/jcr:content\n  set cq:conf{String} to /conf/shopsphere\n  set jcr:title{String} to \"ShopSphere\"\nend",
+        "create path (sling:Folder) /var/shopsphere",
+        "create path (sling:Folder) /var/shopsphere/orders",
+        "create path (sling:Folder) /var/shopsphere/inquiries",
+        "create path (rep:AuthorizableFolder) /home/users/shopsphere",
+        "create path (rep:AuthorizableFolder) /home/groups/shopsphere",
+        "create group shopsphere-customers with path /home/groups/shopsphere",
+        "set ACL for shopsphere-service\n  allow jcr:read on /content/dam/shopsphere\n  allow jcr:read on /content/shopsphere\n  allow jcr:read on /conf/shopsphere\n  allow jcr:all on /var/shopsphere\n  allow jcr:read,rep:write,rep:userManagement on /home/users/shopsphere\n  allow jcr:read,rep:write,rep:userManagement on /home/groups\n  allow jcr:read on /conf/global/settings/workflow\n  allow jcr:all on /var/workflow\nend"
+    ]
+}

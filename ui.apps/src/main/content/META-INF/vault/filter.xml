@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/apps/shopsphere/clientlibs"/>
+    <filter root="/apps/shopsphere/components"/>
+    <filter root="/apps/shopsphere/i18n"/>
+</workspaceFilter>

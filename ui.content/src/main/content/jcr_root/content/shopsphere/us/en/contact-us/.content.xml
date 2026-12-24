@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        cq:template="/conf/shopsphere/settings/wcm/templates/page-content"
+        jcr:primaryType="cq:PageContent"
+        jcr:title="Contact Us"
+        pageTitle="ShopSphere - Contact Us"
+        sling:resourceType="shopsphere/components/page">
+        <root jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/container" layout="responsiveGrid">
+            <container jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/container" layout="responsiveGrid">
+                <container jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/container" layout="responsiveGrid">
+                    <breadcrumb jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/breadcrumb" startLevel="{Long}2"/>
+                    <contact
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="shopsphere/components/contact-form"/>
+                    <faq_title
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Frequently Asked Questions"
+                        sling:resourceType="shopsphere/components/title"
+                        type="h2"/>
+                    <faq_accordion
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="shopsphere/components/accordion"
+                        expandedItems="[item_1]">
+                        <item_1 jcr:primaryType="nt:unstructured" cq:panelTitle="How fast does ShopSphere ship orders?" sling:resourceType="shopsphere/components/container">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p>Orders placed before 4 PM ship the same business day. Orders above $75 qualify for free express shipping.&lt;/p>" textIsRich="true"/>
+                        </item_1>
+                        <item_2 jcr:primaryType="nt:unstructured" cq:panelTitle="What happens after I submit a Contact inquiry?" sling:resourceType="shopsphere/components/container">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p>Your inquiry is stored securely in JCR under /var/shopsphere/inquiries and automatically routed by our ShopSphere Inquiry &amp;amp; Order Review AEM Workflow.&lt;/p>" textIsRich="true"/>
+                        </item_2>
+                        <item_3 jcr:primaryType="nt:unstructured" cq:panelTitle="What is your return and warranty policy?" sling:resourceType="shopsphere/components/container">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p>All ShopSphere electronics and gear come with a 30-day hassle-free return window and 2-year hardware coverage.&lt;/p>" textIsRich="true"/>
+                        </item_3>
+                    </faq_accordion>
+                </container>
+            </container>
+        </root>
+    </jcr:content>
+</jcr:root>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:dam="http://www.day.com/dam/1.0"
+    jcr:primaryType="dam:Asset">
+    <jcr:content
+        contentFragment="{Boolean}true"
+        jcr:primaryType="dam:AssetContent"
+        jcr:title="Nordic Merino Wool Overcoat">
+        <data
+            cq:model="/conf/shopsphere/settings/dam/cfm/models/product"
+            jcr:primaryType="nt:unstructured">
+            <master
+                jcr:mixinTypes="[cq:Taggable,dam:cfVariationNode]"
+                jcr:primaryType="nt:unstructured"
+                sku="SS-FA-201"
+                title="Nordic Merino Wool Overcoat"
+                slug="nordic-merino-overcoat"
+                category="fashion"
+                brand="Nordic Atelier"
+                price="{Double}189.00"
+                originalPrice="{Double}240.00"
+                rating="{Double}4.8"
+                reviewCount="{Long}112"
+                stock="{Long}22"
+                featured="{Boolean}true"
+                badge="Seasonal"
+                imagePath="/content/dam/shopsphere/images/prod-overcoat.svg"
+                shortDescription="Tailored double-faced 100% Australian merino wool tailored coat."
+                description="Timeless silhouette crafted from breathable ethically sourced merino wool with satin inner lining and hidden storm-tab collar."
+                specifications="[100% Ethically Sourced Merino Wool,Breathable Satin Twill Lining,Horn Buttons &amp; Welted Pockets,Dry Clean Recommended]"
+                variants="[Burgundy S,Burgundy M,Charcoal L]"/>
+        </data>
+        <metadata jcr:mixinTypes="[cq:Taggable]" jcr:primaryType="nt:unstructured"/>
+        <related jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

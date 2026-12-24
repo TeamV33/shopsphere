@@ -1,0 +1,121 @@
+<section class="ss-cart py-5"
+         data-sly-use.model="com.shopsphere.aem.core.models.ShoppingCartModel"
+         data-ss-cart-page="true"
+         data-api-url="/bin/shopsphere/cart"
+         data-pdp-base="${model.pdpBasePath @ context='attribute'}"
+         data-free-shipping="${model.freeShippingThreshold @ context='attribute'}">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+            <div>
+                <h1 class="h2 fw-bold mb-1">${model.title}</h1>
+                <p class="text-muted mb-0">${model.subtitle}</p>
+            </div>
+            <a href="${model.continueShoppingPath @ context='uri'}" class="btn btn-outline-primary fw-semibold">
+                &larr; Continue Shopping
+            </a>
+        </div>
+
+        <div class="alert alert-success border-0 shadow-sm rounded-4 p-4 d-none js-ss-order-confirmation" role="status">
+            <h2 class="h4 fw-bold mb-2">Order Confirmed!</h2>
+            <p class="mb-2 js-ss-order-message"></p>
+            <div class="small mb-3">
+                <strong>Order ID:</strong> <code class="js-ss-order-id"></code>
+                &bull; <strong>Workflow Status:</strong> <span class="js-ss-order-workflow"></span>
+            </div>
+            <a href="${model.continueShoppingPath @ context='uri'}" class="btn btn-success btn-sm fw-semibold">
+                Shop More Items
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 p-5 text-center js-ss-cart-empty">
+            <div class="fs-1 mb-2">&#128722;</div>
+            <h2 class="h4 fw-bold mb-2">${model.emptyMessage}</h2>
+            <p class="text-muted mb-4">Add flagship electronics, apparel, or home gear to begin checkout.</p>
+            <div>
+                <a href="${model.continueShoppingPath @ context='uri'}" class="btn btn-primary btn-lg fw-semibold">
+                    Browse Products
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4 d-none js-ss-cart-content">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+                    <div class="card-header bg-white py-3 px-4 d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">Cart Items (<span class="js-ss-cart-count">0</span>)</span>
+                        <button type="button" class="btn btn-link btn-sm text-danger text-decoration-none js-ss-cart-clear">
+                            Clear Cart
+                        </button>
+                    </div>
+                    <div class="list-group list-group-flush js-ss-cart-items"></div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <h2 class="h5 fw-bold mb-3">Shipping &amp; Checkout Details</h2>
+                    <form class="row g-3 js-ss-checkout-form" novalidate>
+                        <div class="col-md-6">
+                            <label for="ssShipName" class="form-label small fw-semibold">Full Name *</label>
+                            <input type="text" id="ssShipName" name="fullName" class="form-control" required/>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ssShipEmail" class="form-label small fw-semibold">Email Address *</label>
+                            <input type="email" id="ssShipEmail" name="email" class="form-control" required/>
+                        </div>
+                        <div class="col-12">
+                            <label for="ssShipAddress" class="form-label small fw-semibold">Street Address *</label>
+                            <input type="text" id="ssShipAddress" name="address" class="form-control" required/>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ssShipCity" class="form-label small fw-semibold">City</label>
+                            <input type="text" id="ssShipCity" name="city" class="form-control"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ssShipPostal" class="form-label small fw-semibold">Postal Code</label>
+                            <input type="text" id="ssShipPostal" name="postalCode" class="form-control"/>
+                        </div>
+                        <div class="col-12">
+                            <div class="alert alert-danger d-none js-ss-checkout-error mb-0"></div>
+                        </div>
+                        <div class="col-12 d-grid d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-primary btn-lg px-5 fw-semibold js-ss-place-order-btn">
+                                Place Order Now
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 sticky-top ss-cart-summary">
+                    <h2 class="h5 fw-bold mb-3">Order Summary</h2>
+                    <div class="input-group mb-2">
+                        <input type="text" class="form-control js-ss-promo-input"
+                               placeholder="Promo code (WELCOME15)" aria-label="Promo code"/>
+                        <button type="button" class="btn btn-outline-dark fw-semibold js-ss-promo-btn">Apply</button>
+                    </div>
+                    <p class="small text-muted mb-3 js-ss-promo-msg"></p>
+
+                    <dl class="row small mb-0 border-top pt-3">
+                        <dt class="col-7 text-muted fw-normal mb-2">Subtotal</dt>
+                        <dd class="col-5 text-end fw-semibold mb-2 js-ss-sum-subtotal">$0.00</dd>
+
+                        <dt class="col-7 text-muted fw-normal mb-2">Discount</dt>
+                        <dd class="col-5 text-end text-success fw-semibold mb-2 js-ss-sum-discount">-$0.00</dd>
+
+                        <dt class="col-7 text-muted fw-normal mb-2">Shipping</dt>
+                        <dd class="col-5 text-end fw-semibold mb-2 js-ss-sum-shipping">$0.00</dd>
+
+                        <dt class="col-7 text-muted fw-normal mb-2">Estimated Tax</dt>
+                        <dd class="col-5 text-end fw-semibold mb-2 js-ss-sum-tax">$0.00</dd>
+                    </dl>
+
+                    <div class="d-flex justify-content-between align-items-center border-top pt-3 mt-2">
+                        <span class="fs-5 fw-bold">Total</span>
+                        <span class="fs-4 fw-bold text-primary js-ss-sum-total">$0.00</span>
+                    </div>
+                    <div class="small text-muted mt-2 js-ss-free-ship-note"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

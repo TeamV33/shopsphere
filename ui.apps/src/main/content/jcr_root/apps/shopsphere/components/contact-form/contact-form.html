@@ -1,0 +1,73 @@
+<section class="ss-contact py-5"
+         data-sly-use.model="com.shopsphere.aem.core.models.ContactFormModel"
+         data-ss-contact="true"
+         data-api-url="/bin/shopsphere/contact">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <span class="badge bg-primary-subtle text-primary fw-semibold mb-2">24/7 ENTERPRISE SUPPORT</span>
+                <h1 class="h2 fw-bold mb-3">${model.title}</h1>
+                <p class="text-muted mb-4">${model.subtitle}</p>
+
+                <div class="d-grid gap-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <div class="small text-muted fw-semibold text-uppercase">Email Support</div>
+                        <div class="fw-bold">${model.supportEmail}</div>
+                    </div>
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <div class="small text-muted fw-semibold text-uppercase">Phone Concierge</div>
+                        <div class="fw-bold">${model.supportPhone}</div>
+                    </div>
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <div class="small text-muted fw-semibold text-uppercase">Headquarters</div>
+                        <div class="fw-bold">${model.officeAddress}</div>
+                        <div class="small text-muted">${model.supportHours}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm rounded-4 p-4 p-lg-5 bg-white">
+                    <h2 class="h4 fw-bold mb-3">Send Us a Message</h2>
+                    <div class="alert alert-success d-none js-ss-contact-success" role="status"></div>
+                    <div class="alert alert-danger d-none js-ss-contact-error" role="alert"></div>
+
+                    <form class="row g-3 js-ss-contact-form" novalidate>
+                        <div class="col-md-6">
+                            <label for="ssContactName" class="form-label small fw-semibold">Full Name *</label>
+                            <input type="text" id="ssContactName" name="name" class="form-control" required/>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ssContactEmail" class="form-label small fw-semibold">Email Address *</label>
+                            <input type="email" id="ssContactEmail" name="email" class="form-control" required/>
+                        </div>
+                        <div class="col-md-7">
+                            <label for="ssContactSubject" class="form-label small fw-semibold">Subject *</label>
+                            <select id="ssContactSubject" name="subject" class="form-select" required>
+                                <option value="Product Inquiry">Product Inquiry</option>
+                                <option value="Order Status &amp; Shipping">Order Status &amp; Shipping</option>
+                                <option value="Billing &amp; Refund Request">Billing &amp; Refund Request</option>
+                                <option value="Warranty &amp; Technical Support">Warranty &amp; Technical Support</option>
+                                <option value="Enterprise Partnership">Enterprise Partnership</option>
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label for="ssContactOrder" class="form-label small fw-semibold">Order ID (Optional)</label>
+                            <input type="text" id="ssContactOrder" name="orderNumber" class="form-control" placeholder="ORD-..."/>
+                        </div>
+                        <div class="col-12">
+                            <label for="ssContactMessage" class="form-label small fw-semibold">Message *</label>
+                            <textarea id="ssContactMessage" name="message" rows="5" class="form-control"
+                                      placeholder="Tell us how we can assist you..." required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary btn-lg px-4 fw-semibold js-ss-contact-submit">
+                                Submit Inquiry
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,117 @@
+<header class="ss-header sticky-top bg-white border-bottom shadow-sm"
+        data-sly-use.model="com.shopsphere.aem.core.models.HeaderModel"
+        data-ss-header="true"
+        data-auth-endpoint="/bin/shopsphere/auth"
+        data-login-url="${model.loginPath @ context='attribute'}">
+    <div class="ss-topbar bg-dark text-white py-1 small">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>Free express shipping on orders over $75 &bull; Use code <strong>WELCOME15</strong> for 15% off</span>
+            <div class="d-flex align-items-center gap-3">
+                <a href="${model.aboutPath @ context='uri'}" class="text-white-50 text-decoration-none">About Us</a>
+                <a href="${model.contactPath @ context='uri'}" class="text-white-50 text-decoration-none">24/7 Support</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light py-3" aria-label="Primary Storefront Navigation">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="${model.homePath @ context='uri'}">
+                <span class="ss-brand-mark d-inline-flex align-items-center justify-content-center rounded-3 text-white fw-bold">
+                    S
+                </span>
+                <span>
+                    <span class="d-block lh-1 fs-5">${model.brandName}</span>
+                    <small class="d-block text-muted fw-normal ss-brand-tagline">${model.tagline}</small>
+                </span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 order-lg-3">
+                <a href="${model.cartPath @ context='uri'}"
+                   class="btn btn-outline-dark position-relative d-inline-flex align-items-center gap-2 fw-semibold px-3"
+                   aria-label="Shopping Cart">
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                    </svg>
+                    <span class="d-none d-sm-inline">Cart</span>
+                    <span class="badge rounded-pill bg-primary js-ss-cart-badge">0</span>
+                </a>
+
+                <div class="dropdown js-ss-auth-menu">
+                    <a href="${model.loginPath @ context='uri'}"
+                       class="btn btn-primary fw-semibold px-3 js-ss-auth-guest">
+                        Sign In
+                    </a>
+                    <button type="button"
+                            class="btn btn-outline-primary dropdown-toggle fw-semibold d-none js-ss-auth-user"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                        <span class="js-ss-auth-name">Account</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                        <li><span class="dropdown-item-text small text-muted js-ss-auth-email">Signed in</span></li>
+                        <li><hr class="dropdown-divider"/></li>
+                        <li><a class="dropdown-item" href="${model.cartPath @ context='uri'}">My Cart &amp; Checkout</a></li>
+                        <li><a class="dropdown-item" href="${model.contactPath @ context='uri'}">Customer Support</a></li>
+                        <li><button type="button" class="dropdown-item text-danger js-ss-logout-btn">Sign Out</button></li>
+                    </ul>
+                </div>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#shopsphereNav" aria-controls="shopsphereNav"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse order-lg-2 mt-3 mt-lg-0" id="shopsphereNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="${model.homePath @ context='uri'}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="${model.productsPath @ context='uri'}">Products</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle fw-semibold" href="${model.categoriesPath @ context='uri'}"
+                           role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu shadow-sm">
+                            <li>
+                                <a class="dropdown-item fw-semibold" href="${model.categoriesPath @ context='uri'}">All Categories</a>
+                            </li>
+                            <li data-sly-test="${model.categories.size > 0}"><hr class="dropdown-divider"/></li>
+                            <sly data-sly-list.cat="${model.categories}">
+                                <li>
+                                    <a class="dropdown-item d-flex justify-content-between align-items-center gap-3"
+                                       href="${model.categoriesPath @ context='uri'}?category=${cat.categoryId @ context='uri'}">
+                                        <span>${cat.title}</span>
+                                        <span class="badge bg-light text-dark">${cat.productCount}</span>
+                                    </a>
+                                </li>
+                            </sly>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="${model.aboutPath @ context='uri'}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="${model.contactPath @ context='uri'}">Contact</a>
+                    </li>
+                </ul>
+
+                <form class="d-flex me-lg-3 ss-header-search" role="search" action="${model.searchPath @ context='uri'}" method="get">
+                    <div class="input-group input-group-sm">
+                        <input type="search" name="q" class="form-control"
+                               value="${model.currentQuery @ context='attribute'}"
+                               placeholder="Search products, SKU, brand..."
+                               aria-label="Search products"/>
+                        <button class="btn btn-dark px-3" type="submit" aria-label="Submit search">
+                            Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </nav>
+</header>

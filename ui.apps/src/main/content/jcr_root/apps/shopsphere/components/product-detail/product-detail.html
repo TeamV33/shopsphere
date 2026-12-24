@@ -1,0 +1,129 @@
+<section class="ss-pdp py-5"
+         data-sly-use.model="com.shopsphere.aem.core.models.ProductDetailModel"
+         data-sly-use.cardTpl="../commons/product-card.html"
+         data-ss-pdp="true">
+    <div class="container">
+        <div data-sly-test="${model.found && model.product}" data-sly-unwrap>
+            <sly data-sly-test.p="${model.product}"/>
+            <nav aria-label="Product breadcrumb" class="mb-4">
+                <ol class="breadcrumb small mb-0">
+                    <li class="breadcrumb-item"><a href="${model.plpPath @ context='uri'}">Products</a></li>
+                    <li class="breadcrumb-item">${p.categoryLabel}</li>
+                    <li class="breadcrumb-item active" aria-current="page">${p.title}</li>
+                </ol>
+            </nav>
+
+            <div class="row g-5 align-items-start mb-5">
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-light p-4 text-center ss-pdp__gallery">
+                        <span data-sly-test="${p.badge}" class="badge ss-product-card__badge position-absolute top-0 start-0 m-4">
+                            ${p.badge}
+                        </span>
+                        <img src="${p.imagePath @ context='uri'}"
+                             alt="${p.title @ context='attribute'}"
+                             class="img-fluid mx-auto ss-pdp__main-img"/>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="badge bg-primary-subtle text-primary fw-semibold">${p.brand}</span>
+                        <span class="small text-muted">SKU: <code>${p.sku}</code></span>
+                    </div>
+                    <h1 class="h2 fw-bold mb-2">${p.title}</h1>
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="text-warning fw-semibold">&#9733; ${p.rating} / 5.0</span>
+                        <span class="small text-muted">${p.reviewCount} verified reviews</span>
+                        <span data-sly-test="${p.inStock}" class="badge bg-success-subtle text-success">
+                            In Stock (${p.stock} available)
+                        </span>
+                        <span data-sly-test="${!p.inStock}" class="badge bg-danger-subtle text-danger">
+                            Out of Stock
+                        </span>
+                    </div>
+
+                    <div class="d-flex align-items-baseline gap-3 mb-4">
+                        <span class="display-6 fw-bold text-dark">${p.formattedPrice}</span>
+                        <span data-sly-test="${p.formattedOriginalPrice}"
+                              class="fs-5 text-muted text-decoration-line-through">
+                            ${p.formattedOriginalPrice}
+                        </span>
+                        <span data-sly-test="${p.discountPercent > 0}" class="badge bg-danger">
+                            Save ${p.discountPercent}%
+                        </span>
+                    </div>
+
+                    <p class="text-secondary mb-4">${p.description}</p>
+
+                    <div data-sly-test="${p.variants.size > 0}" class="mb-4">
+                        <label class="form-label fw-semibold small text-uppercase text-muted">Select Option / Variant</label>
+                        <div class="d-flex flex-wrap gap-2 js-ss-pdp-variants" data-sly-list.variant="${p.variants}">
+                            <button type="button"
+                                    class="btn btn-sm ${variantList.first ? 'btn-dark active' : 'btn-outline-secondary'} js-ss-variant-btn"
+                                    data-variant="${variant @ context='attribute'}">
+                                ${variant}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 align-items-center mb-4">
+                        <div class="col-auto">
+                            <label for="ssPdpQty" class="form-label small fw-semibold text-muted d-block">Quantity</label>
+                            <div class="input-group ss-qty-stepper">
+                                <button class="btn btn-outline-secondary js-ss-qty-dec" type="button" aria-label="Decrease quantity">-</button>
+                                <input type="number" id="ssPdpQty" class="form-control text-center js-ss-pdp-qty"
+                                       value="1" min="1" max="${p.stock @ context='attribute'}"/>
+                                <button class="btn btn-outline-secondary js-ss-qty-inc" type="button" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                        <div class="col d-flex flex-wrap gap-2 pt-md-4">
+                            <button type="button"
+                                    class="btn btn-primary btn-lg flex-grow-1 fw-semibold js-ss-pdp-add"
+                                    data-sku="${p.sku @ context='attribute'}"
+                                    data-title="${p.title @ context='attribute'}"
+                                    data-price="${p.price @ context='attribute'}"
+                                    data-image="${p.imagePath @ context='attribute'}"
+                                    data-default-variant="${p.defaultVariant @ context='attribute'}"
+                                    disabled="${!p.inStock}">
+                                ${p.inStock ? 'Add to Shopping Cart' : 'Currently Unavailable'}
+                            </button>
+                            <a href="${model.cartPath @ context='uri'}" class="btn btn-outline-dark btn-lg fw-semibold">
+                                View Cart
+                            </a>
+                        </div>
+                    </div>
+
+                    <div data-sly-test="${p.specifications.size > 0}" class="card border-0 bg-light rounded-4 p-4">
+                        <h2 class="h6 fw-bold text-uppercase mb-3">Key Specifications</h2>
+                        <ul class="list-unstyled mb-0 d-grid gap-2 small" data-sly-list.spec="${p.specifications}">
+                            <li class="d-flex align-items-start gap-2">
+                                <span class="text-primary fw-bold">&check;</span>
+                                <span>${spec}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div data-sly-test="${model.relatedProducts.size > 0}" class="pt-4 border-top">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="h4 fw-bold mb-0">Related Products</h2>
+                    <a href="${model.plpPath @ context='uri'}" class="btn btn-link text-decoration-none fw-semibold">
+                        Browse All &rarr;
+                    </a>
+                </div>
+                <div class="row g-4" data-sly-list.rel="${model.relatedProducts}">
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <sly data-sly-call="${cardTpl.card @ product=rel, pdpBasePath=model.pdpBasePath}"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div data-sly-test="${!model.found}" class="alert alert-warning text-center py-5">
+            <h2 class="h4 fw-bold">Product Not Found</h2>
+            <p class="mb-3">We could not locate product SKU "${model.requestedSku}" in the catalog.</p>
+            <a href="${model.plpPath @ context='uri'}" class="btn btn-primary">Return to Product Catalog</a>
+        </div>
+    </div>
+</section>

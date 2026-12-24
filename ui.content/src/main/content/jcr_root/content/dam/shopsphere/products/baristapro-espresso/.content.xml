@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:dam="http://www.day.com/dam/1.0"
+    jcr:primaryType="dam:Asset">
+    <jcr:content
+        contentFragment="{Boolean}true"
+        jcr:primaryType="dam:AssetContent"
+        jcr:title="BaristaPro Espresso Machine">
+        <data
+            cq:model="/conf/shopsphere/settings/dam/cfm/models/product"
+            jcr:primaryType="nt:unstructured">
+            <master
+                jcr:mixinTypes="[cq:Taggable,dam:cfVariationNode]"
+                jcr:primaryType="nt:unstructured"
+                sku="SS-HL-301"
+                title="BaristaPro Espresso Machine"
+                slug="baristapro-espresso"
+                category="home-living"
+                brand="CremaWorks"
+                price="{Double}399.00"
+                originalPrice="{Double}469.00"
+                rating="{Double}4.9"
+                reviewCount="{Long}210"
+                stock="{Long}18"
+                featured="{Boolean}true"
+                badge="Top Rated"
+                imagePath="/content/dam/shopsphere/images/prod-espresso.svg"
+                shortDescription="PID-controlled 15-bar espresso brewer with commercial steam wand."
+                description="Pull cafe-caliber espresso in seconds with rapid thermojet heating, PID digital temperature control, and 58mm stainless portafilter."
+                specifications="[PID Digital Temp Control,58mm Stainless Portafilter,3-Second ThermoJet Heat-Up,Microfoam Steam Wand]"
+                variants="[Brushed Steel,Matte Espresso]"/>
+        </data>
+        <metadata jcr:mixinTypes="[cq:Taggable]" jcr:primaryType="nt:unstructured"/>
+        <related jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

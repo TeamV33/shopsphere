@@ -1,0 +1,12 @@
+{
+    "catalogRootPath": "/content/dam/shopsphere/products",
+    "categoryRootPath": "/content/dam/shopsphere/categories",
+    "ordersRootPath": "/var/shopsphere/orders",
+    "inquiriesRootPath": "/var/shopsphere/inquiries",
+    "inquiryWorkflowModelPath": "/var/workflow/models/shopsphere-inquiry-review",
+    "taxRate": 0.08,
+    "freeShippingThreshold": 75.0,
+    "flatShippingRate": 7.99,
+    "currencySymbol": "$",
+    "sessionSecret": "ShopSphere-Enterprise-AEM-2026-SecretKey"
+}

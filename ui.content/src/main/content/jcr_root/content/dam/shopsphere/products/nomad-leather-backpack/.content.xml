@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:dam="http://www.day.com/dam/1.0"
+    jcr:primaryType="dam:Asset">
+    <jcr:content
+        contentFragment="{Boolean}true"
+        jcr:primaryType="dam:AssetContent"
+        jcr:title="Nomad Full-Grain Leather Backpack">
+        <data
+            cq:model="/conf/shopsphere/settings/dam/cfm/models/product"
+            jcr:primaryType="nt:unstructured">
+            <master
+                jcr:mixinTypes="[cq:Taggable,dam:cfVariationNode]"
+                jcr:primaryType="nt:unstructured"
+                sku="SS-AC-401"
+                title="Nomad Full-Grain Leather Backpack"
+                slug="nomad-leather-backpack"
+                category="accessories"
+                brand="Nomad Carry"
+                price="{Double}165.00"
+                originalPrice="{Double}195.00"
+                rating="{Double}4.8"
+                reviewCount="{Long}164"
+                stock="{Long}31"
+                featured="{Boolean}false"
+                badge="Crafted"
+                imagePath="/content/dam/shopsphere/images/prod-backpack.svg"
+                shortDescription="Vegetable-tanned full-grain leather pack with 16-inch laptop sleeve."
+                description="Designed for seamless air travel and daily commuting with padded fleece tech compartment, luggage pass-through, and brass hardware."
+                specifications="[Full-Grain Vegetable-Tanned Leather,Fits 16-inch Laptop,Luggage Handle Pass-Through,22L Travel Capacity]"
+                variants="[Cognac Brown,Espresso Black]"/>
+        </data>
+        <metadata jcr:mixinTypes="[cq:Taggable]" jcr:primaryType="nt:unstructured"/>
+        <related jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>
