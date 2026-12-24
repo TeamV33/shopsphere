@@ -3,14 +3,14 @@
     <filter root="/conf/shopsphere" mode="merge"/>
     <filter root="/conf/global/settings/workflow/models/shopsphere-inquiry-review" mode="replace"/>
     <filter root="/var/workflow/models/shopsphere-inquiry-review" mode="replace"/>
-    <filter root="/content/shopsphere" mode="replace"/>
+    <filter root="/content/shopsphere" mode="merge"/>
     <filter root="/content/dam/shopsphere" mode="merge">
         <exclude pattern="/content/dam/shopsphere(/.*)?"/>
         <include pattern="/content/dam/shopsphere/jcr:content(/.*)?"/>
     </filter>
     <filter root="/content/dam/shopsphere/asset.jpg" mode="merge"/>
-    <filter root="/content/dam/shopsphere/images" mode="replace"/>
-    <filter root="/content/dam/shopsphere/categories" mode="replace"/>
-    <filter root="/content/dam/shopsphere/products" mode="replace"/>
-    <filter root="/content/experience-fragments/shopsphere" mode="replace"/>
+    <filter root="/content/dam/shopsphere/images" mode="merge"/>
+    <filter root="/content/dam/shopsphere/categories" mode="merge"/>
+    <filter root="/content/dam/shopsphere/products" mode="merge"/>
+    <filter root="/content/experience-fragments/shopsphere" mode="merge"/>
 </workspaceFilter>
