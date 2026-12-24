@@ -24,4 +24,6 @@ public interface ShopSphereConfigService {
     String getCurrencySymbol();
 
     String getSessionSecret();
+
+    String getGaMeasurementId();
 }

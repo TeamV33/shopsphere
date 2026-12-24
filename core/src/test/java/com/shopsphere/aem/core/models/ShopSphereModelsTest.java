@@ -127,4 +127,12 @@ class ShopSphereModelsTest {
         assertNotNull(auth);
         assertTrue(auth.isRegisterMode());
     }
+
+    @Test
+    void testAnalyticsConfigModelDisabledByDefault() {
+        AnalyticsConfigModel disabledDefault = context.request().adaptTo(AnalyticsConfigModel.class);
+        assertNotNull(disabledDefault);
+        assertFalse(disabledDefault.isGaEnabled());
+        assertEquals("", disabledDefault.getGaMeasurementId());
+    }
 }

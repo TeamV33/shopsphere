@@ -71,4 +71,9 @@ public class ShopSphereConfigServiceImpl implements ShopSphereConfigService {
     public String getSessionSecret() {
         return config.sessionSecret();
     }
+
+    @Override
+    public String getGaMeasurementId() {
+        return config.gaMeasurementId();
+    }
 }

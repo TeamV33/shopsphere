@@ -17,4 +17,15 @@
     <sly data-sly-call="${clientlib.css @ categories='shopsphere.base'}"/>
 </sly>
 
+<sly data-sly-use.analytics="com.shopsphere.aem.core.models.AnalyticsConfigModel"/>
+<sly data-sly-test="${analytics.gaEnabled}">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=${analytics.gaMeasurementId @ context='uri'}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '${analytics.gaMeasurementId @ context="scriptString"}');
+    </script>
+</sly>
+
 <sly data-sly-resource="${'contexthub' @ resourceType='granite/contexthub/components/contexthub'}"/>

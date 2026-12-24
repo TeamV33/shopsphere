@@ -41,4 +41,7 @@ public @interface ShopSphereConfig {
 
     @AttributeDefinition(name = "Session Signing Secret", description = "HMAC secret used to sign customer session cookies.")
     String sessionSecret() default "ShopSphere-Enterprise-AEM-2026-SecretKey";
+
+    @AttributeDefinition(name = "Google Analytics 4 Measurement ID", description = "Optional GA4 Measurement ID (e.g. G-XXXXXXXXXX) to enable traffic analytics.")
+    String gaMeasurementId() default "";
 }

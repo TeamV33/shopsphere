@@ -8,5 +8,6 @@
     "freeShippingThreshold": 75.0,
     "flatShippingRate": 7.99,
     "currencySymbol": "$",
-    "sessionSecret": "ShopSphere-Enterprise-AEM-2026-SecretKey"
+    "sessionSecret": "ShopSphere-Enterprise-AEM-2026-SecretKey",
+    "gaMeasurementId": ""
 }
