@@ -10,6 +10,6 @@
         "create path (rep:AuthorizableFolder) /home/users/shopsphere",
         "create path (rep:AuthorizableFolder) /home/groups/shopsphere",
         "create group shopsphere-customers with path /home/groups/shopsphere",
-        "set ACL for shopsphere-service\n  allow jcr:read on /content/dam/shopsphere\n  allow jcr:read on /content/shopsphere\n  allow jcr:read on /conf/shopsphere\n  allow jcr:all on /var/shopsphere\n  allow jcr:read,rep:write,rep:userManagement on /home/users/shopsphere\n  allow jcr:read,rep:write,rep:userManagement on /home/groups\n  allow jcr:read on /conf/global/settings/workflow\n  allow jcr:all on /var/workflow\nend"
+        "set ACL for shopsphere-service\n  allow jcr:read on /content/dam/shopsphere\n  allow jcr:read on /content/shopsphere\n  allow jcr:read on /conf/shopsphere\n  allow jcr:all on /var/shopsphere\n  allow jcr:all,rep:userManagement on /home/users/shopsphere\n  allow jcr:all,rep:userManagement on /home/groups\n  allow jcr:read on /conf/global/settings/workflow\n  allow jcr:all on /var/workflow\nend"
     ]
 }
