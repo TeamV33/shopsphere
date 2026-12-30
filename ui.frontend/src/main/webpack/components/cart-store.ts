@@ -66,7 +66,12 @@ export function addToCart(entry: CartEntry): void {
         });
     }
     saveCartItems(items);
-    showCartToast(`${entry.title} added to cart (${qtyToAdd})`);
+    showCartToast(
+        `${entry.title} added (${qtyToAdd})`,
+        'Cart',
+        '/content/shopsphere/us/en/cart.html',
+        'View Cart'
+    );
 }
 
 export function updateCartItemQuantity(sku: string, variant: string, quantity: number): void {
@@ -93,7 +98,12 @@ export function clearCart(): void {
     saveCartItems([]);
 }
 
-export function showCartToast(message: string): void {
+export function showCartToast(
+    message: string,
+    badgeLabel = 'Cart',
+    actionHref?: string,
+    actionLabel?: string
+): void {
     let container = document.querySelector('.ss-toast-container');
     if (!container) {
         container = document.createElement('div');
@@ -101,14 +111,18 @@ export function showCartToast(message: string): void {
         document.body.appendChild(container);
     }
     const toast = document.createElement('div');
-    toast.className = 'alert alert-dark shadow-lg border-0 d-flex align-items-center gap-3 mb-2 py-2 px-3';
+    toast.className = 'alert alert-dark shadow-lg border border-light border-opacity-10 rounded-4 d-flex align-items-center justify-content-between gap-2 mb-2 py-2 px-3';
     toast.setAttribute('role', 'status');
-    toast.innerHTML = `<span class="badge bg-primary">Cart</span>`
-        + `<span class="small fw-semibold">${escapeHtml(message)}</span>`;
+    const actionHtml = actionHref && actionLabel
+        ? `<a href="${escapeHtml(actionHref)}" class="btn btn-primary btn-sm py-0 px-2 fw-semibold ms-2 text-nowrap">${escapeHtml(actionLabel)}</a>`
+        : '';
+    toast.innerHTML = `<div class="d-flex align-items-center gap-2 min-w-0">`
+        + `<span class="badge ${badgeLabel === 'Saved' ? 'bg-danger' : 'bg-primary'}">${escapeHtml(badgeLabel)}</span>`
+        + `<span class="small fw-semibold text-truncate">${escapeHtml(message)}</span></div>${actionHtml}`;
     container.appendChild(toast);
     window.setTimeout(() => {
         toast.remove();
-    }, 2800);
+    }, 3200);
 }
 
 export function initGlobalCartListeners(): void {

@@ -67,7 +67,7 @@ class ShopSphereModelsTest {
                 "sling:resourceType", FooterModel.RESOURCE_TYPE);
         FooterModel footer = footerRes.adaptTo(FooterModel.class);
         assertNotNull(footer);
-        assertEquals("support@shopsphere.com", footer.getSupportEmail());
+        assertEquals("support@shopsphere.in", footer.getSupportEmail());
 
         Resource heroRes = context.create().resource("/content/hero",
                 "sling:resourceType", HeroBannerModel.RESOURCE_TYPE, "title", "Hero Title");

@@ -1,18 +1,28 @@
-<footer class="ss-footer bg-dark text-white pt-5 pb-4 mt-5"
+<footer class="ss-footer text-white pt-5 pb-4 mt-5"
         data-sly-use.model="com.shopsphere.aem.core.models.FooterModel">
     <div class="container">
-        <div class="row g-4 pb-4 border-bottom border-secondary">
+        <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-50">
             <div class="col-lg-4">
                 <div class="d-flex align-items-center gap-2 mb-3">
-                    <span class="ss-brand-mark d-inline-flex align-items-center justify-content-center rounded-3 text-white fw-bold">
-                        S
+                    <span class="ss-brand-mark d-inline-flex align-items-center justify-content-center rounded-3 text-white" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M8.5 13.5c1.1 1.4 3.5 1.8 5.4.9 1.6-.7 2.2-2.2 1.2-3.4-.9-1.1-3-1.2-5.1-1.9-1.6-.5-2-1.8-.9-2.9 1.2-1.1 3.7-1.1 5.1 0"></path>
+                        </svg>
                     </span>
-                    <span class="fs-5 fw-bold">${model.brandName}</span>
+                    <span class="fs-5 fw-bold ss-brand-name">${model.brandName}</span>
                 </div>
                 <p class="text-white-50 small mb-3">${model.brandDescription}</p>
                 <p class="small text-white-50 mb-1"><strong>Email:</strong> ${model.supportEmail}</p>
                 <p class="small text-white-50 mb-1"><strong>Phone:</strong> ${model.supportPhone}</p>
-                <p class="small text-white-50 mb-0"><strong>HQ:</strong> ${model.address}</p>
+                <p class="small text-white-50 mb-3"><strong>HQ:</strong> ${model.address}</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="ss-pay-pill">UPI / GPay</span>
+                    <span class="ss-pay-pill">RuPay</span>
+                    <span class="ss-pay-pill">VISA</span>
+                    <span class="ss-pay-pill">Mastercard</span>
+                    <span class="ss-pay-pill">COD</span>
+                </div>
             </div>
 
             <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
@@ -35,13 +45,13 @@
             </div>
 
             <div class="col-md-4 col-lg-3">
-                <h3 class="h6 text-uppercase fw-bold mb-3">Enterprise</h3>
+                <h3 class="h6 text-uppercase fw-bold mb-3">Company &amp; Offers</h3>
                 <ul class="list-unstyled d-grid gap-2 small mb-3">
                     <li><a class="link-light link-opacity-75-hover text-decoration-none" href="${model.aboutPath @ context='uri'}">About ShopSphere</a></li>
-                    <li><a class="link-light link-opacity-75-hover text-decoration-none" href="${model.contactPath @ context='uri'}">Contact Support</a></li>
+                    <li><a class="link-light link-opacity-75-hover text-decoration-none" href="${model.contactPath @ context='uri'}">24/7 Support Desk</a></li>
                 </ul>
-                <div class="p-3 rounded-3 bg-white bg-opacity-10 small">
-                    <div class="fw-semibold mb-1">Active Promo Codes</div>
+                <div class="p-3 rounded-3 bg-white bg-opacity-10 small border border-white border-opacity-10">
+                    <div class="fw-semibold mb-1 text-white">Active Promo Codes</div>
                     <div class="text-white-50"><code>WELCOME15</code> (15% off) &bull; <code>SAVE10</code> &bull; <code>FREESHIP</code></div>
                 </div>
             </div>
@@ -49,7 +59,7 @@
 
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 small text-white-50 gap-2">
             <span>&copy; ${model.copyrightText}</span>
-            <span>Powered by AEM Core Components, Content Fragments, QueryBuilder &amp; Sling</span>
+            <span>GST Compliant Billing &bull; 256-Bit Encrypted Checkout &bull; 2-Year Brand Warranty</span>
         </div>
     </div>
 </footer>

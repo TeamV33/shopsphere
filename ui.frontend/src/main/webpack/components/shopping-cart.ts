@@ -6,6 +6,7 @@ import {
     removeCartItem,
     updateCartItemQuantity
 } from './cart-store';
+import { refreshOrdersViews } from './orders-view';
 
 interface CartSummaryItem {
     sku: string;
@@ -20,6 +21,8 @@ interface CartSummaryItem {
 interface CartSummary {
     items: CartSummaryItem[];
     itemCount: number;
+    subtotal: number;
+    discountAmount?: number;
     formattedSubtotal: string;
     discountCode: string;
     formattedDiscountAmount: string;
@@ -47,6 +50,7 @@ export function initShoppingCart(): void {
 
     const apiUrl = root.dataset.apiUrl || '/bin/shopsphere/cart';
     const pdpBase = root.dataset.pdpBase || '/content/shopsphere/us/en/product-details.html';
+    const freeThreshold = Number(root.dataset.freeShipping || 1999) || 1999;
     const emptyBox = root.querySelector('.js-ss-cart-empty') as HTMLElement | null;
     const contentBox = root.querySelector('.js-ss-cart-content') as HTMLElement | null;
     const itemsList = root.querySelector('.js-ss-cart-items') as HTMLElement | null;
@@ -61,6 +65,7 @@ export function initShoppingCart(): void {
     const taxEl = root.querySelector('.js-ss-sum-tax') as HTMLElement | null;
     const totalEl = root.querySelector('.js-ss-sum-total') as HTMLElement | null;
     const freeShipEl = root.querySelector('.js-ss-free-ship-note') as HTMLElement | null;
+    const progressEl = root.querySelector('.js-ss-ship-progress-bar') as HTMLElement | null;
     const checkoutForm = root.querySelector('.js-ss-checkout-form') as HTMLFormElement | null;
     const checkoutErr = root.querySelector('.js-ss-checkout-error') as HTMLElement | null;
     const orderBox = root.querySelector('.js-ss-order-confirmation') as HTMLElement | null;
@@ -92,10 +97,18 @@ export function initShoppingCart(): void {
         if (promoMsg) {
             promoMsg.textContent = summary.promoMessage || '';
         }
+        const netAmount = Math.max(0, Number(summary.subtotal || 0) - Number(summary.discountAmount || 0));
+        const unlocked = summary.freeShippingRemaining <= 0;
+        const pct = unlocked ? 100 : Math.min(100, Math.max(0, Math.round((netAmount / freeThreshold) * 100)));
+        if (progressEl) {
+            progressEl.style.width = `${pct}%`;
+            progressEl.parentElement?.setAttribute('aria-valuenow', String(pct));
+            progressEl.classList.toggle('bg-success', unlocked);
+        }
         if (freeShipEl) {
-            freeShipEl.textContent = summary.freeShippingRemaining > 0
-                ? `Add ${summary.formattedFreeShippingRemaining} more for FREE shipping.`
-                : 'You qualify for FREE standard shipping!';
+            freeShipEl.textContent = unlocked
+                ? 'You unlocked FREE pan-India express shipping!'
+                : `Add ${summary.formattedFreeShippingRemaining} more for FREE express shipping.`;
         }
 
         if (itemsList) {
@@ -224,7 +237,8 @@ export function initShoppingCart(): void {
                 email: String(formData.get('email') || ''),
                 address: String(formData.get('address') || ''),
                 city: String(formData.get('city') || ''),
-                postalCode: String(formData.get('postalCode') || '')
+                postalCode: String(formData.get('postalCode') || ''),
+                paymentMethod: String(formData.get('paymentMethod') || 'UPI (GPay / PhonePe)')
             };
             const items = getCartItems().map((i) => ({ sku: i.sku, quantity: i.quantity, variant: i.variant }));
             const { data } = await apiPost<CartApiResponse>(apiUrl, {
@@ -247,9 +261,10 @@ export function initShoppingCart(): void {
                         + `${data.summary ? data.summary.formattedTotal : ''}`;
                 }
                 if (orderWfEl) {
-                    orderWfEl.textContent = data.workflowStarted ? 'Workflow Initiated' : 'Recorded in JCR';
+                    orderWfEl.textContent = data.workflowStarted ? 'Confirmed & Saved' : 'Confirmed';
                 }
                 checkoutForm.reset();
+                refreshOrdersViews().catch(() => undefined);
             } else if (checkoutErr) {
                 checkoutErr.textContent = (data && data.message) || 'Please verify your shipping details.';
                 checkoutErr.classList.remove('d-none');

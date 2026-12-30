@@ -7,13 +7,15 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Authoritative cart calculation and JCR order persistence service.
+ * Authoritative cart calculation, order history retrieval, and JCR order persistence service.
  */
 public interface CartOrderService {
 
     CartSummaryDTO calculateCart(List<CartItemRequest> items, String promoCode);
 
     OrderResult placeOrder(List<CartItemRequest> items, String promoCode, Map<String, String> shippingDetails);
+
+    List<Map<String, Object>> getOrdersByEmail(String customerEmail);
 
     /**
      * Result metadata returned when a storefront order is persisted.

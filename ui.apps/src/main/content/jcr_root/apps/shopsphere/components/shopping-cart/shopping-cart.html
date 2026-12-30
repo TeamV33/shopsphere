@@ -2,6 +2,7 @@
          data-sly-use.model="com.shopsphere.aem.core.models.ShoppingCartModel"
          data-ss-cart-page="true"
          data-api-url="/bin/shopsphere/cart"
+         data-orders-url="/bin/shopsphere/orders"
          data-pdp-base="${model.pdpBasePath @ context='attribute'}"
          data-free-shipping="${model.freeShippingThreshold @ context='attribute'}">
     <div class="container">
@@ -20,11 +21,17 @@
             <p class="mb-2 js-ss-order-message"></p>
             <div class="small mb-3">
                 <strong>Order ID:</strong> <code class="js-ss-order-id"></code>
-                &bull; <strong>Workflow Status:</strong> <span class="js-ss-order-workflow"></span>
+                &bull; <strong>Status:</strong> <span class="js-ss-order-workflow"></span>
             </div>
-            <a href="${model.continueShoppingPath @ context='uri'}" class="btn btn-success btn-sm fw-semibold">
-                Shop More Items
-            </a>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="${model.continueShoppingPath @ context='uri'}" class="btn btn-success btn-sm fw-semibold">
+                    Shop More Items
+                </a>
+                <button type="button" class="btn btn-outline-dark btn-sm fw-semibold"
+                        data-bs-toggle="modal" data-bs-target="#ssOrdersModal">
+                    View My Orders
+                </button>
+            </div>
         </div>
 
         <div class="card border-0 shadow-sm rounded-4 p-5 text-center js-ss-cart-empty">
@@ -51,7 +58,7 @@
                 </div>
 
                 <div class="card border-0 shadow-sm rounded-4 p-4">
-                    <h2 class="h5 fw-bold mb-3">Shipping &amp; Checkout Details</h2>
+                    <h2 class="h5 fw-bold mb-3">Shipping &amp; Payment Details</h2>
                     <form class="row g-3 js-ss-checkout-form" novalidate>
                         <div class="col-md-6">
                             <label for="ssShipName" class="form-label small fw-semibold">Full Name *</label>
@@ -66,12 +73,21 @@
                             <input type="text" id="ssShipAddress" name="address" class="form-control" required/>
                         </div>
                         <div class="col-md-6">
-                            <label for="ssShipCity" class="form-label small fw-semibold">City</label>
-                            <input type="text" id="ssShipCity" name="city" class="form-control"/>
+                            <label for="ssShipCity" class="form-label small fw-semibold">City *</label>
+                            <input type="text" id="ssShipCity" name="city" class="form-control" required/>
                         </div>
                         <div class="col-md-6">
-                            <label for="ssShipPostal" class="form-label small fw-semibold">Postal Code</label>
-                            <input type="text" id="ssShipPostal" name="postalCode" class="form-control"/>
+                            <label for="ssShipPostal" class="form-label small fw-semibold">PIN Code *</label>
+                            <input type="text" id="ssShipPostal" name="postalCode" class="form-control" placeholder="e.g. 560001" required/>
+                        </div>
+                        <div class="col-12">
+                            <label for="ssShipPayment" class="form-label small fw-semibold">Payment Method *</label>
+                            <select id="ssShipPayment" name="paymentMethod" class="form-select">
+                                <option value="UPI (GPay / PhonePe)">UPI (Google Pay / PhonePe / Paytm)</option>
+                                <option value="Credit / Debit Card">Credit / Debit Card (Visa / RuPay / Mastercard)</option>
+                                <option value="NetBanking">NetBanking</option>
+                                <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                            </select>
                         </div>
                         <div class="col-12">
                             <div class="alert alert-danger d-none js-ss-checkout-error mb-0"></div>
@@ -88,6 +104,16 @@
             <div class="col-lg-4">
                 <div class="card border-0 shadow-sm rounded-4 p-4 sticky-top ss-cart-summary">
                     <h2 class="h5 fw-bold mb-3">Order Summary</h2>
+
+                    <div class="mb-3 p-3 rounded-3 bg-light">
+                        <div class="small fw-semibold mb-2 js-ss-free-ship-note">
+                            Free shipping on orders above &#8377;1,999
+                        </div>
+                        <div class="progress ss-shipping-progress" role="progressbar" aria-label="Free shipping progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar js-ss-ship-progress-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
                     <div class="input-group mb-2">
                         <input type="text" class="form-control js-ss-promo-input"
                                placeholder="Promo code (WELCOME15)" aria-label="Promo code"/>
@@ -105,7 +131,7 @@
                         <dt class="col-7 text-muted fw-normal mb-2">Shipping</dt>
                         <dd class="col-5 text-end fw-semibold mb-2 js-ss-sum-shipping">&#8377;0</dd>
 
-                        <dt class="col-7 text-muted fw-normal mb-2">Estimated Tax</dt>
+                        <dt class="col-7 text-muted fw-normal mb-2">Estimated GST/Tax</dt>
                         <dd class="col-5 text-end fw-semibold mb-2 js-ss-sum-tax">&#8377;0</dd>
                     </dl>
 
@@ -113,7 +139,21 @@
                         <span class="fs-5 fw-bold">Total</span>
                         <span class="fs-4 fw-bold text-primary js-ss-sum-total">&#8377;0</span>
                     </div>
-                    <div class="small text-muted mt-2 js-ss-free-ship-note"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5 pt-4 border-top js-ss-cart-orders-wrap">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 fw-bold mb-0">Recent Account Orders</h2>
+                <button type="button" class="btn btn-outline-secondary btn-sm fw-semibold"
+                        data-bs-toggle="modal" data-bs-target="#ssOrdersModal">
+                    Open Full Order History
+                </button>
+            </div>
+            <div class="js-ss-cart-orders">
+                <div class="card border-0 shadow-sm rounded-4 p-4 text-muted small">
+                    <a href="${model.loginPath @ context='uri'}" class="fw-semibold text-decoration-none">Sign in</a> to view your cloud-synced past orders.
                 </div>
             </div>
         </div>

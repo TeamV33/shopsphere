@@ -23,15 +23,15 @@ public class HeroBannerModel {
     public static final String RESOURCE_TYPE = "shopsphere/components/hero-banner";
 
     @ValueMapValue
-    @Default(values = "WINTER 2026 COLLECTION")
+    @Default(values = "NEW ARRIVALS • INDIA 2026")
     private String badgeText;
 
     @ValueMapValue
-    @Default(values = "Elevate Everyday Living With Precision Commerce")
+    @Default(values = "Elevate Everyday Living With Precision Gear")
     private String title;
 
     @ValueMapValue
-    @Default(values = "Discover flagship audio, smart wearables, sustainable apparel, and connected home essentials—delivered fast with enterprise reliability.")
+    @Default(values = "Discover studio-tested audio, smart wearables, merino outerwear, and barista-grade home essentials—shipped fast across India.")
     private String subtitle;
 
     @ValueMapValue

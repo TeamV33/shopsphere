@@ -1,5 +1,6 @@
 import { apiGet } from './api-client';
 import { ProductPayload, renderProductCardColumn } from './product-card-renderer';
+import { syncWishlistButtons } from './wishlist-store';
 
 interface ProductsApiResponse {
     total: number;
@@ -46,6 +47,7 @@ export function initProductCatalog(): void {
             } else {
                 grid.innerHTML = data.products.map((p) => renderProductCardColumn(p, pdpBase)).join('');
             }
+            syncWishlistButtons();
         }
     }
 

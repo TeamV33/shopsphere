@@ -7,6 +7,8 @@ import com.shopsphere.aem.core.services.CartOrderService;
 import com.shopsphere.aem.core.services.ContactInquiryService;
 import com.shopsphere.aem.core.services.CustomerAuthService;
 import com.shopsphere.aem.core.services.ProductCatalogService;
+import com.shopsphere.aem.core.services.ProductReviewService;
+import com.shopsphere.aem.core.services.WishlistService;
 import com.shopsphere.aem.core.testcontext.AppAemContext;
 import io.wcm.testing.mock.aem.junit5.AemContext;
 import io.wcm.testing.mock.aem.junit5.AemContextExtension;
@@ -16,7 +18,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 
 import javax.servlet.http.Cookie;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -31,6 +35,8 @@ class ShopSphereServletsTest {
     private CartOrderService cartOrderService;
     private ContactInquiryService contactInquiryService;
     private CustomerAuthService authService;
+    private WishlistService wishlistService;
+    private ProductReviewService reviewService;
 
     @BeforeEach
     void setup() {
@@ -38,11 +44,15 @@ class ShopSphereServletsTest {
         cartOrderService = Mockito.mock(CartOrderService.class);
         contactInquiryService = Mockito.mock(ContactInquiryService.class);
         authService = Mockito.mock(CustomerAuthService.class);
+        wishlistService = Mockito.mock(WishlistService.class);
+        reviewService = Mockito.mock(ProductReviewService.class);
 
         context.registerService(ProductCatalogService.class, catalogService);
         context.registerService(CartOrderService.class, cartOrderService);
         context.registerService(ContactInquiryService.class, contactInquiryService);
         context.registerService(CustomerAuthService.class, authService);
+        context.registerService(WishlistService.class, wishlistService);
+        context.registerService(ProductReviewService.class, reviewService);
     }
 
     @Test
@@ -104,5 +114,38 @@ class ShopSphereServletsTest {
 
         assertEquals(200, context.response().getStatus());
         assertTrue(context.response().getOutputAsString().contains("Ada Lovelace"));
+    }
+
+    @Test
+    void testOrderHistoryWishlistAndReviewServlets() throws Exception {
+        CustomerDTO customer = new CustomerDTO();
+        customer.setEmail("ada@example.com");
+        customer.setFullName("Ada Lovelace");
+        customer.setAuthenticated(true);
+        Mockito.when(authService.getCustomerFromToken("tok123")).thenReturn(Optional.of(customer));
+        Mockito.when(cartOrderService.getOrdersByEmail("ada@example.com"))
+                .thenReturn(Collections.singletonList(Map.of("orderId", "ORD-12345678", "status", "CONFIRMED")));
+        Mockito.when(wishlistService.getWishlistSkus("ada@example.com")).thenReturn(Arrays.asList("SS-EL-101"));
+        Mockito.when(reviewService.getReviewsForSku("SS-EL-101"))
+                .thenReturn(Map.of("sku", "SS-EL-101", "totalReviews", 3));
+
+        OrderHistoryServlet ordersServlet = context.registerInjectActivateService(new OrderHistoryServlet());
+        context.request().addCookie(new Cookie(CustomerAuthServlet.SESSION_COOKIE, "tok123"));
+        ordersServlet.doGet(context.request(), context.response());
+        assertEquals(200, context.response().getStatus());
+        assertTrue(context.response().getOutputAsString().contains("ORD-12345678"));
+
+        WishlistServlet wishlistServlet = context.registerInjectActivateService(new WishlistServlet());
+        context.response().reset();
+        wishlistServlet.doGet(context.request(), context.response());
+        assertEquals(200, context.response().getStatus());
+        assertTrue(context.response().getOutputAsString().contains("SS-EL-101"));
+
+        ProductReviewServlet reviewServlet = context.registerInjectActivateService(new ProductReviewServlet());
+        context.response().reset();
+        context.request().setQueryString("sku=SS-EL-101");
+        reviewServlet.doGet(context.request(), context.response());
+        assertEquals(200, context.response().getStatus());
+        assertTrue(context.response().getOutputAsString().contains("SS-EL-101"));
     }
 }

@@ -1,4 +1,6 @@
 import { initGlobalCartListeners } from './cart-store';
+import { initWishlistStore } from './wishlist-store';
+import { initOrdersView } from './orders-view';
 import { initHeader } from './header';
 import { initProductCatalog } from './product-catalog';
 import { initProductDetail } from './product-detail';
@@ -9,6 +11,8 @@ import { initAuthForm } from './auth-form';
 
 export function initShopSphere(): void {
     initGlobalCartListeners();
+    initWishlistStore();
+    initOrdersView();
     initHeader();
     initProductCatalog();
     initProductDetail();

@@ -76,8 +76,9 @@ class CartOrderServiceImplTest {
         shipping.put("fullName", "Alex Rivera");
         shipping.put("email", "alex@example.com");
         shipping.put("address", "100 Market St");
-        shipping.put("city", "San Jose");
-        shipping.put("postalCode", "95110");
+        shipping.put("city", "Bengaluru");
+        shipping.put("postalCode", "560038");
+        shipping.put("paymentMethod", "UPI (GPay / PhonePe)");
 
         CartOrderService.OrderResult result = cartOrderService.placeOrder(
                 Collections.singletonList(new CartItemRequest("SS-AC-402", 10, "Matte Carbon")), "FREESHIP", shipping);
@@ -89,6 +90,8 @@ class CartOrderServiceImplTest {
         Resource persisted = context.resourceResolver().getResource("/var/shopsphere/orders/" + result.getOrderId());
         assertEquals("Alex Rivera", persisted.getValueMap().get("customerName", String.class));
         assertEquals("CONFIRMED", persisted.getValueMap().get("status", String.class));
+        assertEquals("UPI (GPay / PhonePe)", persisted.getValueMap().get("paymentMethod", String.class));
+        assertEquals(1, cartOrderService.getOrdersByEmail("alex@example.com").size());
     }
 
     @Test

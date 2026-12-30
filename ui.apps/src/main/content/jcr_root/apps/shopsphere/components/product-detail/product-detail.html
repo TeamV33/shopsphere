@@ -1,7 +1,8 @@
 <section class="ss-pdp py-5"
          data-sly-use.model="com.shopsphere.aem.core.models.ProductDetailModel"
          data-sly-use.cardTpl="../commons/product-card.html"
-         data-ss-pdp="true">
+         data-ss-pdp="true"
+         data-reviews-api="/bin/shopsphere/reviews">
     <div class="container">
         <div data-sly-test="${model.found && model.product}" data-sly-unwrap>
             <sly data-sly-test.p="${model.product}"/>
@@ -15,7 +16,7 @@
 
             <div class="row g-5 align-items-start mb-5">
                 <div class="col-lg-6">
-                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-light p-0 text-center ss-pdp__gallery">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-light p-0 text-center ss-pdp__gallery position-relative">
                         <span data-sly-test="${p.badge}" class="badge ss-product-card__badge position-absolute top-0 start-0 m-4">
                             ${p.badge}
                         </span>
@@ -28,7 +29,7 @@
                 <div class="col-lg-6">
                     <div class="d-flex align-items-center gap-2 mb-2">
                         <span class="badge bg-primary-subtle text-primary fw-semibold">${p.brand}</span>
-                        <span class="small text-muted">SKU: <code>${p.sku}</code></span>
+                        <span class="small text-muted">SKU: <code class="js-ss-pdp-sku">${p.sku}</code></span>
                     </div>
                     <h1 class="h2 fw-bold mb-2">${p.title}</h1>
                     <div class="d-flex align-items-center gap-3 mb-3">
@@ -87,13 +88,41 @@
                                     disabled="${!p.inStock}">
                                 ${p.inStock ? 'Add to Shopping Cart' : 'Currently Unavailable'}
                             </button>
+                            <button type="button"
+                                    class="btn btn-outline-danger btn-lg fw-semibold d-inline-flex align-items-center gap-2 js-ss-wishlist-toggle"
+                                    data-sku="${p.sku @ context='attribute'}"
+                                    data-title="${p.title @ context='attribute'}"
+                                    aria-label="Save to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748z"/>
+                                </svg>
+                                <span class="d-none d-sm-inline">Save</span>
+                            </button>
                             <a href="${model.cartPath @ context='uri'}" class="btn btn-outline-dark btn-lg fw-semibold">
                                 View Cart
                             </a>
                         </div>
                     </div>
 
-                    <div data-sly-test="${p.specifications.size > 0}" class="card border-0 bg-light rounded-4 p-4">
+                    <div class="ss-delivery-card rounded-4 p-3 p-md-4 mb-4">
+                        <label for="ssPdpPincode" class="form-label fw-semibold small text-uppercase text-muted mb-2">
+                            Check Delivery &amp; COD Availability (India PIN Code)
+                        </label>
+                        <div class="input-group mb-2">
+                            <input type="text"
+                                   id="ssPdpPincode"
+                                   maxlength="6"
+                                   inputmode="numeric"
+                                   class="form-control js-ss-pincode-input"
+                                   placeholder="Enter 6-digit PIN (e.g. 560001)"/>
+                            <button type="button" class="btn btn-dark fw-semibold js-ss-pincode-check">Check</button>
+                        </div>
+                        <div class="small text-muted js-ss-pincode-result">
+                            Dispatched from Bengaluru hub within 24 hours. Free shipping above &#8377;1,999.
+                        </div>
+                    </div>
+
+                    <div data-sly-test="${p.specifications.size > 0}" class="card border-0 bg-white shadow-sm rounded-4 p-4">
                         <h2 class="h6 fw-bold text-uppercase mb-3">Key Specifications</h2>
                         <ul class="list-unstyled mb-0 d-grid gap-2 small" data-sly-list.spec="${p.specifications}">
                             <li class="d-flex align-items-start gap-2">
@@ -101,6 +130,48 @@
                                 <span>${spec}</span>
                             </li>
                         </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-5 border-top mb-5 js-ss-reviews-section"
+                 data-ss-reviews="true"
+                 data-sku="${p.sku @ context='attribute'}">
+                <div class="row g-4 align-items-start">
+                    <div class="col-lg-4">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                            <h2 class="h5 fw-bold mb-1">Customer Reviews</h2>
+                            <div class="d-flex align-items-baseline gap-2 mb-3">
+                                <span class="display-5 fw-bold text-dark js-ss-rev-avg">${p.rating}</span>
+                                <span class="text-warning fs-5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                                <span class="small text-muted">(<span class="js-ss-rev-total">3</span> verified)</span>
+                            </div>
+                            <div class="d-grid gap-2 small mb-4 js-ss-rev-breakdown"></div>
+                            <hr/>
+                            <h3 class="h6 fw-bold mb-3">Write a Review</h3>
+                            <form class="d-grid gap-2 js-ss-review-form" novalidate>
+                                <input type="text" name="authorName" class="form-control form-control-sm" placeholder="Your Name *" required/>
+                                <select name="rating" class="form-select form-select-sm" aria-label="Rating">
+                                    <option value="5">5 Stars - Exceptional</option>
+                                    <option value="4">4 Stars - Very Good</option>
+                                    <option value="3">3 Stars - Solid</option>
+                                    <option value="2">2 Stars - Fair</option>
+                                    <option value="1">1 Star - Poor</option>
+                                </select>
+                                <input type="text" name="title" class="form-control form-control-sm" placeholder="Headline (optional)"/>
+                                <textarea name="comment" rows="3" class="form-control form-control-sm" placeholder="Share your experience *" required></textarea>
+                                <div class="small text-danger d-none js-ss-review-error"></div>
+                                <div class="small text-success d-none js-ss-review-success"></div>
+                                <button type="submit" class="btn btn-primary btn-sm fw-semibold mt-1 js-ss-review-submit">
+                                    Post Verified Review
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="d-grid gap-3 js-ss-reviews-list">
+                            <div class="card border-0 shadow-sm rounded-4 p-4 text-muted small">Loading verified customer reviews...</div>
+                        </div>
                     </div>
                 </div>
             </div>

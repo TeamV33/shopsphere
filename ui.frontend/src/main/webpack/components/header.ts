@@ -1,5 +1,7 @@
 import { apiGet, apiPost } from './api-client';
 import { syncCartBadges } from './cart-store';
+import { loadWishlistFromCloud } from './wishlist-store';
+import { refreshOrdersViews } from './orders-view';
 
 interface AuthStatusResponse {
     authenticated: boolean;
@@ -39,6 +41,8 @@ export function initHeader(): void {
                 if (emailEl) {
                     emailEl.textContent = res.customer.email || 'Signed in';
                 }
+                loadWishlistFromCloud().catch(() => undefined);
+                refreshOrdersViews().catch(() => undefined);
             }
         })
         .catch(() => {

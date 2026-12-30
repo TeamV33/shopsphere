@@ -35,7 +35,7 @@ public class HeaderModel {
     private String brandName;
 
     @ValueMapValue
-    @Default(values = "Enterprise Commerce")
+    @Default(values = "Curated Living & Tech")
     private String tagline;
 
     @ValueMapValue

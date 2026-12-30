@@ -15,7 +15,7 @@
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="shopsphere/components/product-search"
                         title="Search ShopSphere Catalog"
-                        subtitle="Instant catalog lookup powered by AEM QueryBuilder and ProductSearchServlet."/>
+                        subtitle="Find flagship audio, smartwatches, espresso machines, apparel, and accessories by name, brand, or SKU."/>
                 </container>
             </container>
         </root>

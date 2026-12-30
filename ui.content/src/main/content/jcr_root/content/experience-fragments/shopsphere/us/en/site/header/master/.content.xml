@@ -17,7 +17,7 @@
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="shopsphere/components/header"
                 brandName="ShopSphere"
-                tagline="Enterprise Commerce"/>
+                tagline="Curated Living &amp; Tech"/>
         </root>
     </jcr:content>
 </jcr:root>

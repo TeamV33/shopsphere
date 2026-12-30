@@ -2,9 +2,11 @@ package com.shopsphere.aem.core.services.impl;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.shopsphere.aem.core.models.dto.CartItemDTO;
 import com.shopsphere.aem.core.models.dto.CartItemRequest;
 import com.shopsphere.aem.core.models.dto.CartSummaryDTO;
+import com.shopsphere.aem.core.models.dto.CurrencyUtils;
 import com.shopsphere.aem.core.models.dto.ProductDTO;
 import com.shopsphere.aem.core.services.CartOrderService;
 import com.shopsphere.aem.core.services.ProductCatalogService;
@@ -16,13 +18,16 @@ import org.apache.sling.api.resource.PersistenceException;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.api.resource.ResourceResolver;
 import org.apache.sling.api.resource.ResourceUtil;
+import org.apache.sling.api.resource.ValueMap;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
@@ -168,6 +173,7 @@ public class CartOrderServiceImpl implements CartOrderService {
             props.put("shippingAddress", address);
             props.put("city", StringUtils.trimToEmpty(shippingDetails.get("city")));
             props.put("postalCode", StringUtils.trimToEmpty(shippingDetails.get("postalCode")));
+            props.put("paymentMethod", StringUtils.defaultIfBlank(shippingDetails.get("paymentMethod"), "UPI"));
             props.put("promoCode", summary.getDiscountCode());
             props.put("itemCount", summary.getItemCount());
             props.put("subtotal", summary.getSubtotal());
@@ -195,6 +201,65 @@ public class CartOrderServiceImpl implements CartOrderService {
         } catch (LoginException | PersistenceException e) {
             LOG.error("Failed to persist order {}", orderId, e);
             return new OrderResult(false, "", "Unable to place order right now. Please try again.", false, summary);
+        }
+    }
+
+    @Override
+    public List<Map<String, Object>> getOrdersByEmail(final String customerEmail) {
+        String targetEmail = StringUtils.trimToEmpty(customerEmail).toLowerCase(Locale.ROOT);
+        if (StringUtils.isBlank(targetEmail)) {
+            return Collections.emptyList();
+        }
+        List<Map<String, Object>> orders = new ArrayList<>();
+        try (ResourceResolver resolver = resourceResolverService.getServiceResolver()) {
+            Resource ordersRoot = resolver.getResource(configService.getOrdersRootPath());
+            if (ordersRoot == null) {
+                return Collections.emptyList();
+            }
+            for (Resource child : ordersRoot.getChildren()) {
+                ValueMap vm = child.getValueMap();
+                String orderEmail = StringUtils.trimToEmpty(vm.get("customerEmail", "")).toLowerCase(Locale.ROOT);
+                if (!targetEmail.equals(orderEmail)) {
+                    continue;
+                }
+                Map<String, Object> record = new LinkedHashMap<>();
+                double total = vm.get("total", 0.0);
+                Calendar createdCal = vm.get("createdAt", Calendar.class);
+                String createdIso = createdCal != null
+                        ? createdCal.toInstant().toString()
+                        : Instant.now().toString();
+                record.put("orderId", vm.get("orderId", child.getName()));
+                record.put("customerName", vm.get("customerName", ""));
+                record.put("customerEmail", vm.get("customerEmail", ""));
+                record.put("city", vm.get("city", ""));
+                record.put("postalCode", vm.get("postalCode", ""));
+                record.put("paymentMethod", vm.get("paymentMethod", "UPI"));
+                record.put("promoCode", vm.get("promoCode", ""));
+                record.put("itemCount", vm.get("itemCount", 0));
+                record.put("total", total);
+                record.put("formattedTotal", CurrencyUtils.formatInr(total));
+                record.put("status", vm.get("status", "CONFIRMED"));
+                record.put("workflowStatus", vm.get("workflowStatus", "PENDING"));
+                record.put("createdAt", createdIso);
+                record.put("items", parseItemsJson(vm.get("itemsJson", "[]")));
+                orders.add(record);
+            }
+            orders.sort((a, b) -> String.valueOf(b.get("createdAt")).compareTo(String.valueOf(a.get("createdAt"))));
+        } catch (LoginException e) {
+            LOG.error("Unable to query order history for {}", targetEmail, e);
+        }
+        return orders;
+    }
+
+    private List<Map<String, Object>> parseItemsJson(final String json) {
+        if (StringUtils.isBlank(json)) {
+            return Collections.emptyList();
+        }
+        try {
+            return OBJECT_MAPPER.readValue(json, new TypeReference<List<Map<String, Object>>>() { });
+        } catch (IOException e) {
+            LOG.warn("Unable to parse persisted order itemsJson", e);
+            return Collections.emptyList();
         }
     }
 

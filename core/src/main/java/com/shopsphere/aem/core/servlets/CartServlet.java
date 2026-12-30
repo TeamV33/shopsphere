@@ -92,6 +92,7 @@ public class CartServlet extends SlingAllMethodsServlet {
             map.put("address", ServletJsonSupport.textField(shippingNode, "address"));
             map.put("city", ServletJsonSupport.textField(shippingNode, "city"));
             map.put("postalCode", ServletJsonSupport.textField(shippingNode, "postalCode"));
+            map.put("paymentMethod", ServletJsonSupport.textField(shippingNode, "paymentMethod"));
         }
         return map;
     }

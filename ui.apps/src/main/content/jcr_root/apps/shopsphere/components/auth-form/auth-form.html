@@ -9,8 +9,11 @@
             <div class="col-md-8 col-lg-5">
                 <div class="card border-0 shadow-sm rounded-4 p-4 p-lg-5 bg-white">
                     <div class="text-center mb-4">
-                        <span class="ss-brand-mark d-inline-flex align-items-center justify-content-center rounded-3 text-white fw-bold mb-3">
-                            S
+                        <span class="ss-brand-mark d-inline-flex align-items-center justify-content-center rounded-3 text-white mb-3" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M8.5 13.5c1.1 1.4 3.5 1.8 5.4.9 1.6-.7 2.2-2.2 1.2-3.4-.9-1.1-3-1.2-5.1-1.9-1.6-.5-2-1.8-.9-2.9 1.2-1.1 3.7-1.1 5.1 0"></path>
+                            </svg>
                         </span>
                         <h1 class="h3 fw-bold mb-1">${model.title}</h1>
                         <p class="text-muted small mb-0">${model.subtitle}</p>
@@ -32,7 +35,7 @@
 
                         <div data-sly-test="${model.registerMode}">
                             <label for="ssAuthPhone" class="form-label small fw-semibold">Phone Number</label>
-                            <input type="tel" id="ssAuthPhone" name="phone" class="form-control" placeholder="+1 (555) 000-0000"/>
+                            <input type="tel" id="ssAuthPhone" name="phone" class="form-control" placeholder="+91 98765 43210"/>
                         </div>
 
                         <div>

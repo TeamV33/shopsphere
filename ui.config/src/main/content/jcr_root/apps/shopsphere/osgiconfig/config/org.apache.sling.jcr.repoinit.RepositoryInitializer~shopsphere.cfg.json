@@ -7,6 +7,8 @@
         "create path (sling:Folder) /var/shopsphere",
         "create path (sling:Folder) /var/shopsphere/orders",
         "create path (sling:Folder) /var/shopsphere/inquiries",
+        "create path (sling:Folder) /var/shopsphere/wishlists",
+        "create path (sling:Folder) /var/shopsphere/reviews",
         "create path (rep:AuthorizableFolder) /home/users/shopsphere",
         "create path (rep:AuthorizableFolder) /home/groups/shopsphere",
         "create group shopsphere-customers with path /home/groups/shopsphere",

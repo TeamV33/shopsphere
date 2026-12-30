@@ -31,19 +31,19 @@ public class FooterModel {
     private String brandDescription;
 
     @ValueMapValue
-    @Default(values = "support@shopsphere.com")
+    @Default(values = "support@shopsphere.in")
     private String supportEmail;
 
     @ValueMapValue
-    @Default(values = "+1 (800) 555-0199")
+    @Default(values = "+91 80 4123 7890")
     private String supportPhone;
 
     @ValueMapValue
-    @Default(values = "345 Park Avenue, San Jose, CA 95110")
+    @Default(values = "100 Feet Road, Indiranagar, Bengaluru 560038")
     private String address;
 
     @ValueMapValue
-    @Default(values = "2026 ShopSphere Enterprise Commerce. Built on Adobe Experience Manager.")
+    @Default(values = "2026 ShopSphere Retail Pvt. Ltd. All rights reserved.")
     private String copyrightText;
 
     public String getBrandName() {

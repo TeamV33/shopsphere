@@ -14,20 +14,20 @@
                     <about_hero
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="shopsphere/components/hero-banner"
-                        badgeText="ABOUT SHOPSPHERE"
-                        title="Enterprise Commerce Built on Adobe Experience Manager"
-                        subtitle="ShopSphere unites curated hardware, modern apparel, and cloud-ready AEM content engineering into one seamless digital flagship."
+                        badgeText="OUR STORY • BENGALURU"
+                        title="Crafted for Everyday Precision &amp; Lasting Utility"
+                        subtitle="ShopSphere brings together industrial-grade acoustics, smart living hardware, and timeless apparel—backed by transparent INR pricing and Pan-India support."
                         primaryCtaLabel="Browse Catalog"
                         primaryCtaLink="/content/shopsphere/us/en/products.html"
                         secondaryCtaLabel="Contact Our Team"
                         secondaryCtaLink="/content/shopsphere/us/en/contact-us.html"
                         imagePath="/content/dam/shopsphere/images/about-banner.jpg"
-                        statOneValue="100%"
-                        statOneLabel="Core Components &amp; HTL"
+                        statOneValue="50,000+"
+                        statOneLabel="Happy Customers"
                         statTwoValue="5"
                         statTwoLabel="Curated Departments"
-                        statThreeValue="24/7"
-                        statThreeLabel="Workflow Support"/>
+                        statThreeValue="2 Yrs"
+                        statThreeLabel="Brand Warranty"/>
                     <story_title
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Why ShopSphere Exists"
@@ -36,20 +36,20 @@
                     <story_text
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="shopsphere/components/text"
-                        text="&lt;p>Founded in San Jose, ShopSphere bridges industrial-grade product craftsmanship with enterprise digital architecture. Every product in our catalog is authored as a structured AEM Content Fragment, indexed via QueryBuilder, and delivered across responsive HTL and Bootstrap 5 storefronts.&lt;/p>"
+                        text="&lt;p>Headquartered in Indiranagar, Bengaluru, ShopSphere pairs studio-tested product engineering with fast, reliable Pan-India fulfillment. Every flagship SKU is vetted for material durability, honest acoustics, and long-term repairability.&lt;/p&gt;"
                         textIsRich="true"/>
                     <pillars_tabs
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="shopsphere/components/tabs"
                         activeItem="tab_1">
                         <tab_1 jcr:primaryType="nt:unstructured" cq:panelTitle="Customer Promise" sling:resourceType="shopsphere/components/container">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p>Transparent pricing, 30-day returns, 2-year warranty coverage, and free express shipping on orders over ₹1,999.&lt;/p>" textIsRich="true"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p&gt;All-inclusive INR pricing with GST invoices, 30-day returns, 2-year warranty coverage, and free express shipping above ₹1,999.&lt;/p&gt;" textIsRich="true"/>
                         </tab_1>
-                        <tab_2 jcr:primaryType="nt:unstructured" cq:panelTitle="AEM Engineering" sling:resourceType="shopsphere/components/container">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p>Built with Sling Models, OSGi Services, Sling Servlets, QueryBuilder, Jackrabbit UserManager, RepoInit service users, Content Fragments, and Granite Workflows.&lt;/p>" textIsRich="true"/>
+                        <tab_2 jcr:primaryType="nt:unstructured" cq:panelTitle="Platform Architecture" sling:resourceType="shopsphere/components/container">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p&gt;Powered by Adobe Experience Manager Content Fragments, Sling Servlets, Granite Workflows, and Cloud PostgreSQL for reliable enterprise scale.&lt;/p&gt;" textIsRich="true"/>
                         </tab_2>
                         <tab_3 jcr:primaryType="nt:unstructured" cq:panelTitle="Sustainability" sling:resourceType="shopsphere/components/container">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p>100% recyclable packaging, ethically sourced merino textiles, and repairable modular electronics.&lt;/p>" textIsRich="true"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="shopsphere/components/text" text="&lt;p&gt;100% plastic-free recyclable shipping boxes, ethically sourced merino textiles, and modular replaceable electronics.&lt;/p&gt;" textIsRich="true"/>
                         </tab_3>
                     </pillars_tabs>
                     <cta_button

@@ -31,19 +31,19 @@ public class ContactFormModel {
     private String subtitle;
 
     @ValueMapValue
-    @Default(values = "support@shopsphere.com")
+    @Default(values = "support@shopsphere.in")
     private String supportEmail;
 
     @ValueMapValue
-    @Default(values = "+1 (800) 555-0199")
+    @Default(values = "+91 80 4123 7890")
     private String supportPhone;
 
     @ValueMapValue
-    @Default(values = "345 Park Avenue, San Jose, CA 95110")
+    @Default(values = "100 Feet Road, Indiranagar, Bengaluru 560038")
     private String officeAddress;
 
     @ValueMapValue
-    @Default(values = "Mon - Fri: 8:00 AM - 8:00 PM PST")
+    @Default(values = "Mon - Sat: 9:00 AM - 8:00 PM IST")
     private String supportHours;
 
     public String getTitle() {

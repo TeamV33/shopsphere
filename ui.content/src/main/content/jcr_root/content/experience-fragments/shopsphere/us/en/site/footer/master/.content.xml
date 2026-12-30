@@ -17,9 +17,9 @@
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="shopsphere/components/footer"
                 brandName="ShopSphere"
-                supportEmail="support@shopsphere.com"
-                supportPhone="+1 (800) 555-0199"
-                address="345 Park Avenue, San Jose, CA 95110"/>
+                supportEmail="support@shopsphere.in"
+                supportPhone="+91 80 4123 7890"
+                address="100 Feet Road, Indiranagar, Bengaluru 560038"/>
         </root>
     </jcr:content>
 </jcr:root>
